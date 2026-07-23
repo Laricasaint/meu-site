@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI - Convenios de Saude | Meus Estudos</title>
+  <style>
+    *{box-sizing:border-box;}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f0f4f8;margin:0;padding:0;color:#233;line-height:1.55;}
+    header{background:linear-gradient(135deg,#1a4f78,#2d6a9f);color:#fff;padding:20px 30px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+    header a{color:#fff;text-decoration:none;font-size:1.4rem;}
+    header h1{margin:0;font-size:1.25rem;}
+    main{padding:28px 20px 80px;max-width:1000px;margin:0 auto;}
+    .intro{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:26px;}
+    h2.sec2{font-size:1.25rem;color:#1a4f78;margin:38px 0 14px;padding:10px 16px;background:#e8f2fb;border-left:5px solid #2d6a9f;border-radius:8px;scroll-margin-top:70px;}
+    h3.sec3{font-size:1.05rem;color:#2d6a9f;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid #dde8f0;scroll-margin-top:70px;}
+    h4{color:#1a4f78;margin:16px 0 6px;font-size:0.98rem;}
+    p{margin:10px 0;}
+    ul,ol{margin:10px 0 10px 4px;padding-left:22px;}
+    li{margin:5px 0;}
+    code{background:#eef3f8;color:#1a4f78;padding:1px 5px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:0.88em;}
+    a{color:#2d6a9f;}
+    .toc{background:#fff;border-radius:12px;padding:16px 22px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:20px;}
+    .toc ul{columns:2;-webkit-columns:2;margin:0;}
+    .toc a{text-decoration:none;}
+    .toc a:hover{text-decoration:underline;}
+    .callout{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:0.9rem;border:1px solid;}
+    .callout strong{display:block;margin-bottom:4px;font-size:0.82rem;text-transform:uppercase;letter-spacing:.04em;}
+    .callout.note{background:#f0f6fc;border-color:#bcd6ef;color:#1a4f78;}
+    .callout.gestao{background:#f2fbf5;border-color:#b7e3c6;color:#1d6b3d;}
+    .callout.warn{background:#fff8e8;border-color:#f5d888;color:#7a5500;}
+    .callout.ok{background:#eefaf1;border-color:#a9dcb8;color:#1d6b3d;}
+    .callout.onde{background:#f4f0fb;border-color:#cdbdec;color:#4a2f83;}
+    .codewrap{margin:12px 0 18px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.10);}
+    .code-head{display:flex;align-items:center;gap:10px;background:#1e2b3a;color:#cfe0f0;padding:7px 12px;font-size:0.78rem;}
+    .code-lang{background:#2d6a9f;color:#fff;padding:2px 8px;border-radius:10px;font-weight:bold;}
+    .code-cap{opacity:.85;}
+    .btn-copy{margin-left:auto;background:#2d6a9f;color:#fff;border:none;border-radius:6px;padding:4px 12px;cursor:pointer;font-size:0.78rem;}
+    .btn-copy:hover{background:#3f83c0;}
+    .btn-copy.copiado{background:#2e9e5b;}
+    pre{margin:0;background:#0f1720;color:#e6edf3;padding:14px 16px;overflow-x:auto;}
+    pre code{background:none;color:inherit;padding:0;font-size:0.84rem;line-height:1.5;white-space:pre;}
+    table.regras{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.86rem;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+    table.regras th{background:#2d6a9f;color:#fff;text-align:left;padding:8px 10px;}
+    table.regras td{padding:8px 10px;border-top:1px solid #eef2f6;vertical-align:top;}
+    table.regras tr:nth-child(even) td{background:#f7fafd;}
+    .paleta{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;}
+    .swatch{background:#fff;border-radius:8px;padding:8px 10px;font-size:0.78rem;font-family:monospace;box-shadow:0 2px 6px rgba(0,0,0,.06);text-align:center;}
+    .swatch span{display:block;width:100%;height:26px;border-radius:5px;margin-bottom:5px;}
+    .swatch small{font-family:Arial;color:#666;}
+    .lista-med{background:#fff;border-radius:10px;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.06);columns:2;-webkit-columns:2;}
+    .lista-med h4{break-after:avoid;}
+    .lista-med ul{font-size:0.85rem;}
+    .diagrama{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);text-align:center;}
+    .dbox{border-radius:10px;padding:12px;color:#fff;font-weight:bold;}
+    .dbox small{display:block;font-weight:normal;font-size:0.75rem;opacity:.9;margin-top:3px;}
+    .dbox.dim{background:#2d6a9f;}
+    .dbox.fato{background:#1a4f78;grid-column:1 / span 2;}
+    .dbox.solo{background:#8a8a8a;}
+    .dseta{color:#2d6a9f;font-weight:bold;font-size:0.8rem;}
+    @media(max-width:640px){.toc ul,.lista-med{columns:1;-webkit-columns:1;}.diagrama{grid-template-columns:1fr;}.dbox.fato{grid-column:auto;}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">&#8592;</a>
+  <h1>&#128202; Power BI &mdash; Equilibrio de Convenios de Saude</h1>
+</header>
+<main>
+<div class="intro">
+<p>Este guia entrega uma solucao <strong>completa e executavel</strong> no Power BI para analisar o equilibrio economico-financeiro de varios convenios de saude e apurar o deficit dos patrocinadores em ciclos de 12 meses. Todos os codigos <strong>Power Query (M)</strong> e <strong>DAX</strong> estao prontos para copiar e colar. Siga as etapas na ordem apresentada, sem pular nenhuma.</p>
+<p>Cada convenio pode ter uma data de inicio de contrato diferente. O modelo trabalha com dois horizontes: a <strong>janela movel de 12 meses</strong> (acompanhamento gerencial) e o <strong>ciclo contratual fixo de 12 meses</strong> (apuracao formal do deficit/superavit).</p>
+<div class="callout warn"><strong>Atencao</strong>O separador de argumentos DAX usado aqui e o <strong>ponto e virgula ( ; )</strong> e o separador decimal e a <strong>virgula ( , )</strong>, conforme a configuracao regional Portugues (Brasil). Ja no Power Query (linguagem M) o separador de lista e sempre a virgula ( , ) e o decimal e sempre o ponto ( . ), independentemente do idioma. Respeite essa diferenca ao copiar.</div>
+</div>
+<h2 id="sumario" class="sec2">Sumario</h2>
+<div class="toc">
+<ul><li><a href="#obj">1. Objetivo do modelo</a></li><li><a href="#tabelas">2. Estrutura das tabelas</a></li><li><a href="#regras">3. Regras de negocio</a></li><li><a href="#etapa-pq">4. Etapa A - Criar as tabelas no Power Query (codigo M)</a></li><li><a href="#etapa-limpeza">5. Etapa B - Limpeza e padronizacao (M)</a></li><li><a href="#etapa-qualidade">6. Etapa C - Duplicidades e controle de qualidade (M)</a></li><li><a href="#etapa-calendario">7. Etapa D - Tabela Calendario (DAX) e marcacao de datas</a></li><li><a href="#etapa-relacionamentos">8. Etapa E - Relacionamentos</a></li><li><a href="#etapa-ciclo-colunas">9. Etapa F - Colunas calculadas do ciclo contratual</a></li><li><a href="#etapa-medidas-tabela">10. Etapa G - Tabela _Medidas</a></li><li><a href="#medidas">11. Etapa H - Medidas DAX (grupos 1 a 10)</a></li><li><a href="#paginas">12. Etapa I - Paginas do relatorio</a></li><li><a href="#visual">13. Etapa J - Formatacao e identidade visual</a></li><li><a href="#validacoes">14. Etapa K - Roteiro de validacao</a></li><li><a href="#dados">15. Etapa L - Dados ficticios para teste</a></li><li><a href="#fechamento">16. Fechamento: diagrama, listas e checklists</a></li></ul>
+</div>
+<h2 id="obj" class="sec2">1. Objetivo do modelo</h2>
+<p>Ao final da implantacao voce sera capaz de:</p>
+<ol><li>Apurar o resultado economico-financeiro de cada convenio.</li><li>Identificar deficit ou superavit.</li><li>Apurar a insuficiencia do aporte realizado pelo patrocinador.</li><li>Analisar o resultado em janela movel de 12 meses (gestao).</li><li>Analisar ciclos contratuais fixos de 12 meses (apuracao formal).</li><li>Comparar o ciclo atual com os ciclos anteriores.</li><li>Comparar todos os convenios em uma unica pagina.</li><li>Avaliar sinistralidade, indice combinado e cobertura das despesas.</li><li>Identificar deterioracao, recuperacao ou persistencia do deficit.</li><li>Mostrar quanto o patrocinador precisaria aportar a mais para reequilibrar.</li><li>Selecionar o convenio por segmentador.</li><li>Atualizar os resultados automaticamente quando uma nova competencia mensal for adicionada.</li></ol>
+<div class="callout gestao"><strong>Leitura gerencial</strong>A <strong>janela movel de 12 meses</strong> serve para acompanhamento continuo (o ultimo ano corrido, atualizado mes a mes). O <strong>ciclo contratual fixo</strong> serve para a apuracao oficial: so fecha quando completa exatamente 12 competencias a partir do mes de aniversario do contrato daquele convenio.</div>
+<h2 id="tabelas" class="sec2">2. Estrutura das tabelas (modelo estrela)</h2>
+<p>O modelo tem duas dimensoes (<code>Dim_Convenio</code> e <code>Dim_Calendario</code>), uma tabela fato (<code>Fato_Mensal</code>), uma tabela de parametros sem relacionamento (<code>Parametros_Gerais</code>) e uma tabela vazia para organizar as medidas (<code>_Medidas</code>).</p>
+<h3 id="tab-conv" class="sec3">Dim_Convenio</h3>
+<p>Uma linha por convenio.</p>
+<ul><li><code>IdConvenio</code> - codigo unico do convenio, em texto (ex.: CONV-0001).</li><li><code>Convenio</code> - nome do convenio.</li><li><code>Patrocinador</code> - nome do patrocinador.</li><li><code>Contrato</code> - numero do termo/contrato.</li><li><code>DataInicioCiclo</code> - data de inicio do primeiro ciclo contratual.</li><li><code>MetaSinistralidade</code> - sinistralidade maxima esperada (ex.: 0,88).</li><li><code>MetaIndiceCombinado</code> - indice combinado maximo (normalmente 1,00).</li><li><code>MetaResultadoCiclo</code> - resultado minimo esperado (normalmente 0).</li><li><code>Ativo</code> - Sim ou Nao.</li><li><code>Observacao</code> - texto livre.</li></ul>
+<h3 id="tab-fato" class="sec3">Fato_Mensal</h3>
+<p>Uma linha por combinacao de convenio e competencia. Nao pode existir mais de uma linha com a mesma combinacao de <code>IdConvenio</code> e <code>Competencia</code> (salvo se houver uma dimensao adicional expressamente definida).</p>
+<ul><li><code>IdConvenio</code> - codigo do convenio.</li><li><code>Competencia</code> - primeiro dia do mes de referencia.</li><li><code>BeneficiariosMedios</code> - quantidade media de beneficiarios no mes.</li><li><code>ReceitaContraprestacoes</code> - receita mensal paga pelos beneficiarios.</li><li><code>AportePatrocinador</code> - aporte/subsidio efetivamente realizado pelo patrocinador.</li><li><code>OutrasReceitas</code> - outras receitas atribuiveis ao convenio.</li><li><code>DespesaAssistencialBruta</code> - despesas assistenciais reconhecidas na competencia.</li><li><code>RecuperacoesAssistenciais</code> - glosas, ressarcimentos e outras recuperacoes.</li><li><code>DespesaAdministrativa</code> - parcela administrativa atribuida ao convenio.</li><li><code>Observacao</code> - eventos relevantes da competencia.</li><li><code>DataCarga</code> - data de atualizacao da informacao.</li></ul>
+<div class="callout note"><strong>Nota tecnica</strong>Despesa Assistencial Liquida = Despesa Assistencial Bruta &minus; Recuperacoes Assistenciais. Se a origem ja trouxer a despesa liquida, preencha <code>RecuperacoesAssistenciais</code> com zero.</div>
+<h3 id="tab-param" class="sec3">Parametros_Gerais</h3>
+<p>Uma unica linha, <strong>sem relacionamento</strong> com as demais tabelas. Valores iniciais:</p>
+<ul><li><code>LimiteAtencao</code> = 0,03</li><li><code>LimiteCritico</code> = 0,10</li><li><code>MinimoMesesJanela</code> = 12</li><li><code>MetaCobertura</code> = 1,00</li></ul>
+<p>Classificacao automatica derivada desses limites:</p>
+<ul><li><strong>Historico insuficiente</strong>: menos de 12 competencias.</li><li><strong>Equilibrado</strong>: sem deficit.</li><li><strong>Atencao</strong>: deficit maior que zero e ate 3% da receita total.</li><li><strong>Critico</strong>: deficit acima de 3% e ate 10% da receita total.</li><li><strong>Critico severo</strong>: deficit acima de 10% da receita total.</li></ul>
+<h3 id="tab-cal" class="sec3">Dim_Calendario</h3>
+<p>Tabela calendario criada em DAX (etapa D) cobrindo todo o periodo da <code>Fato_Mensal</code>, com: Data, Ano, Numero do mes, Nome do mes, Mes abreviado, Mes/Ano, AnoMes numerico (para ordenar), Trimestre, Semestre e Ultimo dia do mes.</p>
+<h3 id="tab-med" class="sec3">_Medidas</h3>
+<p>Tabela exclusiva, sem colunas relevantes, usada apenas para guardar e organizar as medidas DAX.</p>
+<h2 id="regras" class="sec2">3. Regras de negocio (definicoes oficiais)</h2>
+<p>Estas sao as definicoes que as medidas DAX implementam. Guarde esta secao como dicionario do modelo.</p>
+<table class="regras"><thead><tr><th>Indicador</th><th>Definicao</th><th>Leitura gerencial</th></tr></thead><tbody>
+<tr><td><strong>Despesa Assistencial Liquida</strong></td><td>Despesa Assistencial Bruta &minus; Recuperacoes Assistenciais</td><td>Custo assistencial real, ja descontadas glosas/ressarcimentos.</td></tr>
+<tr><td><strong>Receita sem Aporte</strong></td><td>Receita de Contraprestacoes + Outras Receitas</td><td>Receita gerada pelo proprio convenio, sem contar o subsidio.</td></tr>
+<tr><td><strong>Receita Total</strong></td><td>Contraprestacoes + Aporte do Patrocinador + Outras Receitas</td><td>Tudo que entrou, incluindo o subsidio do patrocinador.</td></tr>
+<tr><td><strong>Despesa Total</strong></td><td>Despesa Assistencial Liquida + Despesa Administrativa</td><td>Tudo que saiu (assistencial + administrativo).</td></tr>
+<tr><td><strong>Resultado</strong></td><td>Receita Total &minus; Despesa Total</td><td>Sobra (positivo) ou falta (negativo) do periodo.</td></tr>
+<tr><td><strong>Deficit</strong></td><td>MAX( 0 ; &minus;Resultado )</td><td>So o quanto faltou (nunca negativo).</td></tr>
+<tr><td><strong>Superavit</strong></td><td>MAX( 0 ; Resultado )</td><td>So o quanto sobrou (nunca negativo).</td></tr>
+<tr><td><strong>Necessidade Bruta de Patrocinio</strong></td><td>MAX( 0 ; Despesa Total &minus; Receita sem Aporte )</td><td>Quanto de subsidio seria preciso para zerar o resultado.</td></tr>
+<tr><td><strong>Insuficiencia do Aporte</strong></td><td>MAX( 0 ; Necessidade Bruta &minus; Aporte realizado )</td><td>Quanto faltou de aporte alem do que ja foi pago.</td></tr>
+<tr><td><strong>Excedente do Aporte</strong></td><td>MAX( 0 ; Aporte realizado &minus; Necessidade Bruta )</td><td>Quanto o patrocinador pagou a mais do que precisava.</td></tr>
+<tr><td><strong>Sinistralidade</strong></td><td>Despesa Assistencial Liquida &divide; Receita de Contraprestacoes</td><td>Quanto da mensalidade e consumido em assistencia. O aporte NAO entra no denominador.</td></tr>
+<tr><td><strong>Indice Combinado</strong></td><td>Despesa Total &divide; Receita Total</td><td>Acima de 100% (1,00) indica operacao deficitaria.</td></tr>
+<tr><td><strong>Indice de Cobertura</strong></td><td>Receita Total &divide; Despesa Total</td><td>Quantas vezes a receita cobre a despesa (ex.: 0,97x = cobre 97%).</td></tr>
+<tr><td><strong>Deficit sobre Receita</strong></td><td>Deficit &divide; Receita Total</td><td>Tamanho do deficit em relacao ao que entrou (base da classificacao).</td></tr>
+<tr><td><strong>CPEx Assistencial</strong></td><td>Despesa Assistencial Liquida &divide; vidas-mes</td><td>Custo per capita assistencial por beneficiario-mes.</td></tr>
+<tr><td><strong>Resultado por Vida-Mes</strong></td><td>Resultado &divide; vidas-mes</td><td>Sobra/falta por beneficiario-mes.</td></tr>
+<tr><td><strong>Aporte Adicional Medio Mensal</strong></td><td>Insuficiencia do Aporte acumulada em 12 meses &divide; 12</td><td>Quanto o patrocinador precisaria aportar a mais por mes.</td></tr>
+<tr><td><strong>Reajuste Necessario do Aporte</strong></td><td>Insuficiencia do Aporte &divide; Aporte realizado</td><td>Percentual de recomposicao do subsidio. Tratado quando o aporte e zero.</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>Atencao</strong>Duas regras de ouro: (1) o <strong>aporte nao entra no denominador da sinistralidade</strong>; (2) indicadores de 12 meses sao sempre calculados <strong>dividindo os valores acumulados</strong> (nunca pela media simples das sinistralidades mensais). Use sempre <code>DIVIDE</code> para evitar divisao por zero.</div>
+<h2 id="etapa-pq" class="sec2">4. Etapa A - Criar as tabelas no Power Query</h2>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Abra o Power BI Desktop &rarr; guia <strong>Pagina Inicial</strong> &rarr; <strong>Transformar dados</strong> para abrir o Editor do Power Query. No editor, clique com o botao direito no painel <strong>Consultas</strong> (a esquerda) &rarr; <strong>Nova Consulta</strong> &rarr; <strong>Consulta em Branco</strong>. Depois clique em <strong>Editor Avancado</strong> (guia Pagina Inicial) e cole o codigo. Renomeie a consulta no campo <strong>Nome</strong> a direita.</div>
+<p>Voce vai criar tres consultas. Comece pelas versoes <strong>vazias e tipadas</strong> (producao). Na etapa L ha versoes com dados ficticios para testar; use uma ou outra conforme o momento.</p>
+<h3 id="pq-conv" class="sec3">A.1 - Dim_Convenio (vazia e tipada)</h3>
+<p>Nova consulta em branco &rarr; Editor Avancado &rarr; cole &rarr; renomeie para <code>Dim_Convenio</code>.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Consulta: Dim_Convenio</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    Fonte = #table(
+        type table
+        [
+            IdConvenio = text,
+            Convenio = text,
+            Patrocinador = text,
+            Contrato = text,
+            DataInicioCiclo = date,
+            MetaSinistralidade = number,
+            MetaIndiceCombinado = number,
+            MetaResultadoCiclo = number,
+            Ativo = text,
+            Observacao = text
+        ],
+        {}
+    )
+in
+    Fonte</code></pre></div>
+<div class="callout ok"><strong>Como validar</strong>A consulta deve mostrar 10 colunas com os tipos corretos e 0 linhas. O icone de cada coluna indica o tipo (ABC = texto, calendario = data, 123 = numero).</div>
+<h3 id="pq-fato" class="sec3">A.2 - Fato_Mensal (vazia e tipada)</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Consulta: Fato_Mensal</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    Fonte = #table(
+        type table
+        [
+            IdConvenio = text,
+            Competencia = date,
+            BeneficiariosMedios = number,
+            ReceitaContraprestacoes = number,
+            AportePatrocinador = number,
+            OutrasReceitas = number,
+            DespesaAssistencialBruta = number,
+            RecuperacoesAssistenciais = number,
+            DespesaAdministrativa = number,
+            Observacao = text,
+            DataCarga = date
+        ],
+        {}
+    )
+in
+    Fonte</code></pre></div>
+<h3 id="pq-param" class="sec3">A.3 - Parametros_Gerais</h3>
+<p>Aqui ja inserimos a unica linha de valores. Em M os decimais usam <strong>ponto</strong> (0.03).</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Consulta: Parametros_Gerais</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    Fonte = #table(
+        type table
+        [
+            LimiteAtencao = number,
+            LimiteCritico = number,
+            MinimoMesesJanela = Int64.Type,
+            MetaCobertura = number
+        ],
+        {
+            { 0.03, 0.10, 12, 1.00 }
+        }
+    )
+in
+    Fonte</code></pre></div>
+<div class="callout ok"><strong>Como validar</strong>Deve aparecer exatamente 1 linha com os 4 valores.</div>
+<h2 id="etapa-limpeza" class="sec2">5. Etapa B - Limpeza e padronizacao do Fato_Mensal</h2>
+<p>Quando voce ligar a <code>Fato_Mensal</code> a uma fonte real (Excel, CSV, pasta, banco de dados), aplique estas transformacoes. Elas: padronizam tipos, trocam nulos de valores por zero, tiram espacos extras, transformam a competencia no primeiro dia do mes e criam a chave Convenio-Competencia.</p>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Selecione a consulta <code>Fato_Mensal</code> &rarr; <strong>Editor Avancado</strong>. Substitua o conteudo por este codigo, trocando a primeira linha (<code>Origem = ...</code>) pela sua fonte real. Se estiver testando com os dados ficticios da etapa L, aponte <code>Origem</code> para a consulta de dados ficticios.</div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Fato_Mensal - transformacoes</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    // &gt;&gt;&gt; TROQUE a linha abaixo pela sua fonte real (Excel/CSV/SQL/Pasta) &lt;&lt;&lt;
+    // Ex.: Origem = Excel.Workbook(File.Contents("C:\dados\base.xlsx"), null, true){[Item="Fato",Kind="Table"]}[Data]
+    Origem = Fato_Mensal_Origem,
+
+    // 1. Remove espacos extras do codigo do convenio
+    TrimId = Table.TransformColumns(
+        Origem,
+        {{"IdConvenio", each Text.Trim(Text.From(_)), type text}}
+    ),
+
+    // 2. Padroniza os tipos de dados
+    Tipos = Table.TransformColumnTypes(
+        TrimId,
+        {
+            {"IdConvenio", type text},
+            {"Competencia", type date},
+            {"BeneficiariosMedios", type number},
+            {"ReceitaContraprestacoes", type number},
+            {"AportePatrocinador", type number},
+            {"OutrasReceitas", type number},
+            {"DespesaAssistencialBruta", type number},
+            {"RecuperacoesAssistenciais", type number},
+            {"DespesaAdministrativa", type number},
+            {"Observacao", type text},
+            {"DataCarga", type date}
+        }
+    ),
+
+    // 3. Substitui nulos de valores por zero
+    SemNulos = Table.ReplaceValue(
+        Tipos, null, 0, Replacer.ReplaceValue,
+        {
+            "BeneficiariosMedios", "ReceitaContraprestacoes", "AportePatrocinador",
+            "OutrasReceitas", "DespesaAssistencialBruta", "RecuperacoesAssistenciais",
+            "DespesaAdministrativa"
+        }
+    ),
+
+    // 4. Transforma a competencia no primeiro dia do mes
+    PrimeiroDia = Table.TransformColumns(
+        SemNulos,
+        {{"Competencia", each Date.StartOfMonth(_), type date}}
+    ),
+
+    // 5. Cria a chave Convenio-Competencia
+    ComChave = Table.AddColumn(
+        PrimeiroDia,
+        "ChaveConvComp",
+        each [IdConvenio] &amp; "|" &amp; Date.ToText([Competencia], "yyyy-MM"),
+        type text
+    )
+in
+    ComChave</code></pre></div>
+<div class="callout note"><strong>Nota tecnica</strong>A ordem importa: primeiro tipamos, depois zeramos nulos, depois ajustamos a competencia. <code>Date.StartOfMonth</code> garante que 15/05/2026 e 01/05/2026 virem a mesma competencia (01/05/2026), casando com a <code>Dim_Calendario</code>.</div>
+<div class="callout ok"><strong>Como validar</strong>Cada linha deve ter uma <code>ChaveConvComp</code> no formato <code>CONV-0001|2026-05</code> e a <code>Competencia</code> sempre no dia 1. Clique em <strong>Fechar e Aplicar</strong> quando terminar todas as consultas.</div>
+<h2 id="etapa-qualidade" class="sec2">6. Etapa C - Duplicidades e controle de qualidade</h2>
+<p>Duas consultas de auditoria. Elas nao precisam ser carregadas ao modelo como dados (mas o Controle de Qualidade fica melhor carregado, para alimentar a Pagina 6).</p>
+<h3 id="pq-dup" class="sec3">C.1 - Duplicidades de IdConvenio + Competencia</h3>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Clique com o botao direito na consulta <code>Fato_Mensal</code> &rarr; <strong>Referencia</strong>. Renomeie a nova consulta para <code>QA_Duplicidades</code> &rarr; Editor Avancado &rarr; cole.</div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Consulta: QA_Duplicidades</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    Origem = Fato_Mensal,
+    Agrupado = Table.Group(
+        Origem,
+        {"IdConvenio", "Competencia"},
+        {{"Qtd", each Table.RowCount(_), Int64.Type}}
+    ),
+    Duplicados = Table.SelectRows(Agrupado, each [Qtd] &gt; 1)
+in
+    Duplicados</code></pre></div>
+<div class="callout ok"><strong>Como validar</strong>A consulta deve ficar VAZIA. Se aparecer alguma linha, existe mais de um registro para o mesmo convenio no mesmo mes - corrija a origem.</div>
+<h3 id="pq-qa" class="sec3">C.2 - Controle de qualidade da base</h3>
+<p>Consulta que resume, em uma tabela, os 10 problemas mais comuns. Ela le a <code>Fato_Mensal</code> e a <code>Dim_Convenio</code>.</p>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Nova <strong>Consulta em Branco</strong> &rarr; renomeie para <code>QA_ControleQualidade</code> &rarr; Editor Avancado &rarr; cole.</div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Consulta: QA_ControleQualidade</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    F = Fato_Mensal,
+    D = Dim_Convenio,
+
+    // Competencias duplicadas
+    Dup = Table.RowCount(
+        Table.SelectRows(
+            Table.Group(F, {"IdConvenio", "Competencia"}, {{"n", each Table.RowCount(_), Int64.Type}}),
+            each [n] &gt; 1
+        )
+    ),
+
+    // Convenios sem cadastro (existe na Fato mas nao na Dim)
+    IdsCadastrados = Table.Column(D, "IdConvenio"),
+    SemCadastro = Table.RowCount(
+        Table.SelectRows(F, each not List.Contains(IdsCadastrados, [IdConvenio]))
+    ),
+
+    // Competencias anteriores ao inicio do contrato
+    ComInicio = Table.NestedJoin(F, {"IdConvenio"}, D, {"IdConvenio"}, "dim", JoinKind.LeftOuter),
+    Expandido = Table.ExpandTableColumn(ComInicio, "dim", {"DataInicioCiclo"}, {"DataInicioCiclo"}),
+    Anteriores = Table.RowCount(
+        Table.SelectRows(
+            Expandido,
+            each [DataInicioCiclo] &lt;&gt; null and [Competencia] &lt; Date.StartOfMonth([DataInicioCiclo])
+        )
+    ),
+
+    // Receitas negativas
+    RecNeg = Table.RowCount(
+        Table.SelectRows(F, each [ReceitaContraprestacoes] &lt; 0 or [AportePatrocinador] &lt; 0 or [OutrasReceitas] &lt; 0)
+    ),
+
+    // Despesas negativas
+    DespNeg = Table.RowCount(
+        Table.SelectRows(F, each [DespesaAssistencialBruta] &lt; 0 or [DespesaAdministrativa] &lt; 0 or [RecuperacoesAssistenciais] &lt; 0)
+    ),
+
+    // Beneficiarios negativos
+    BenNeg = Table.RowCount(Table.SelectRows(F, each [BeneficiariosMedios] &lt; 0)),
+
+    // Competencia sem data valida
+    SemData = Table.RowCount(Table.SelectRows(F, each [Competencia] = null)),
+
+    // Convenio sem meta de sinistralidade
+    SemMeta = Table.RowCount(Table.SelectRows(D, each [MetaSinistralidade] = null)),
+
+    // Convenio sem data de inicio de ciclo
+    SemInicio = Table.RowCount(Table.SelectRows(D, each [DataInicioCiclo] = null)),
+
+    // Meses ausentes (lacunas entre a menor e a maior competencia de cada convenio)
+    PorConvenio = Table.Group(
+        F, {"IdConvenio"},
+        {
+            {"MesesEsperados", each
+                (Date.Year(List.Max([Competencia])) - Date.Year(List.Min([Competencia]))) * 12
+                + (Date.Month(List.Max([Competencia])) - Date.Month(List.Min([Competencia]))) + 1, Int64.Type},
+            {"MesesExistentes", each List.Count(List.Distinct([Competencia])), Int64.Type}
+        }
+    ),
+    ComFalta = Table.AddColumn(PorConvenio, "Falta", each [MesesEsperados] - [MesesExistentes], Int64.Type),
+    MesesAusentes = List.Sum(ComFalta[Falta]),
+
+    Resultado = #table(
+        type table [#"Verificacao" = text, #"Quantidade" = Int64.Type],
+        {
+            {"Competencias duplicadas", Dup},
+            {"Convenios sem cadastro (Fato sem Dim)", SemCadastro},
+            {"Competencias anteriores ao inicio do contrato", Anteriores},
+            {"Meses ausentes (lacunas na sequencia)", MesesAusentes},
+            {"Receitas negativas", RecNeg},
+            {"Despesas negativas", DespNeg},
+            {"Beneficiarios negativos", BenNeg},
+            {"Competencias sem data valida", SemData},
+            {"Convenios sem meta de sinistralidade", SemMeta},
+            {"Convenios sem data de inicio de ciclo", SemInicio}
+        }
+    )
+in
+    Resultado</code></pre></div>
+<div class="callout ok"><strong>Como validar</strong>O ideal e que a coluna <strong>Quantidade</strong> mostre 0 em todas as linhas. Qualquer numero diferente de zero indica um problema a corrigir antes de confiar nos indicadores.</div>
+<h2 id="etapa-calendario" class="sec2">7. Etapa D - Tabela Calendario (DAX)</h2>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Volte ao Power BI (nao ao Power Query). Guia <strong>Modelagem</strong> &rarr; <strong>Nova tabela</strong>. Cole o codigo abaixo e pressione Enter. A tabela <code>Dim_Calendario</code> aparecera no painel de dados.</div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Tabela: Dim_Calendario</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Dim_Calendario =
+VAR DataMin = MIN ( Fato_Mensal[Competencia] )
+VAR DataMax = MAX ( Fato_Mensal[Competencia] )
+VAR Inicio = DATE ( YEAR ( DataMin ); 1; 1 )
+VAR Fim = DATE ( YEAR ( DataMax ); 12; 31 )
+RETURN
+ADDCOLUMNS (
+    CALENDAR ( Inicio; Fim );
+    "Ano"; YEAR ( [Date] );
+    "NumeroMes"; MONTH ( [Date] );
+    "NomeMes"; FORMAT ( [Date]; "mmmm" );
+    "MesAbrev"; FORMAT ( [Date]; "mmm" );
+    "MesAno"; FORMAT ( [Date]; "mmm/yyyy" );
+    "AnoMesNum"; YEAR ( [Date] ) * 100 + MONTH ( [Date] );
+    "Trimestre"; "T" &amp; ROUNDUP ( MONTH ( [Date] ) / 3; 0 );
+    "Semestre"; IF ( MONTH ( [Date] ) &lt;= 6; "S1"; "S2" );
+    "UltimoDiaMes"; EOMONTH ( [Date]; 0 )
+)</code></pre></div>
+<p>A funcao <code>CALENDAR</code> gera a coluna chamada <code>Date</code>. Renomeie-a para <strong>Data</strong> (duplo clique no cabecalho da coluna), pois as medidas e o relacionamento usam <code>Dim_Calendario[Data]</code>.</p>
+<h3 id="cal-marcar" class="sec3">Marcar como tabela de datas</h3>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Clique na tabela <code>Dim_Calendario</code> no painel de dados &rarr; guia <strong>Ferramentas de Tabela</strong> &rarr; <strong>Marcar como tabela de datas</strong> &rarr; escolha a coluna <code>Data</code> &rarr; OK.</div>
+<div class="callout gestao"><strong>Leitura gerencial</strong>Marcar a tabela de datas garante que funcoes de inteligencia temporal funcionem corretamente e evita que o Power BI crie hierarquias de data automaticas (que atrapalham).</div>
+<h3 id="cal-ordenar" class="sec3">Ordenar Mes/Ano pela coluna AnoMesNum</h3>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Clique na coluna <code>MesAno</code> &rarr; guia <strong>Ferramentas de Coluna</strong> &rarr; <strong>Classificar por coluna</strong> &rarr; escolha <code>AnoMesNum</code>.</div>
+<div class="callout ok"><strong>Como validar</strong>Ao colocar <code>MesAno</code> num eixo de grafico, os meses aparecem em ordem cronologica (jan/2025, fev/2025, ...) e nao em ordem alfabetica.</div>
+<h2 id="etapa-relacionamentos" class="sec2">8. Etapa E - Relacionamentos</h2>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>No Power BI, clique no icone <strong>Exibicao de Modelo</strong> (barra esquerda). Arraste os campos para criar os relacionamentos abaixo.</div>
+<table class="regras"><thead><tr><th>De (lado 1)</th><th>Para (lado muitos)</th><th>Cardinalidade</th><th>Direcao do filtro</th></tr></thead><tbody><tr><td>Dim_Convenio[IdConvenio]</td><td>Fato_Mensal[IdConvenio]</td><td>1 : muitos</td><td>Unica (Dim &rarr; Fato)</td></tr><tr><td>Dim_Calendario[Data]</td><td>Fato_Mensal[Competencia]</td><td>1 : muitos</td><td>Unica (Dim &rarr; Fato)</td></tr></tbody></table>
+<ul><li>Para criar: arraste <code>Dim_Convenio[IdConvenio]</code> sobre <code>Fato_Mensal[IdConvenio]</code>.</li><li>Repita arrastando <code>Dim_Calendario[Data]</code> sobre <code>Fato_Mensal[Competencia]</code>.</li><li>Clique duas vezes em cada linha de relacionamento e confirme: Cardinalidade = <em>Um para varios</em>; Direcao do filtro cruzado = <em>Unica</em>; Tornar este relacionamento ativo = marcado.</li><li><code>Parametros_Gerais</code> fica SEM nenhum relacionamento (isolada).</li></ul>
+<div class="callout ok"><strong>Como validar</strong>Validacao: na exibicao Modelo, cada relacionamento mostra o <strong>1</strong> do lado da dimensao e o <strong>*</strong> do lado da <code>Fato_Mensal</code>, com a seta apontando da dimensao para o fato. Um filtro de convenio ou de mes deve alterar os totais do fato; um filtro no fato nao deve alterar as dimensoes.</div>
+<div class="callout note"><strong>Nota tecnica</strong>Direcao unica evita ambiguidade e mantem o desempenho. Nunca use direcao 'Ambas' aqui.</div>
+<h2 id="etapa-ciclo-colunas" class="sec2">9. Etapa F - Colunas calculadas do ciclo contratual</h2>
+<p>Cada convenio tem um mes de aniversario proprio. Estas 7 colunas, criadas na <code>Fato_Mensal</code>, transformam cada competencia em um ciclo contratual de 12 meses contados a partir do inicio do contrato daquele convenio (nao do ano-calendario).</p>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>No painel de dados, clique na tabela <code>Fato_Mensal</code> &rarr; guia <strong>Ferramentas de Tabela</strong> &rarr; <strong>Nova coluna</strong>. Crie UMA coluna por vez, na ordem abaixo (cada uma usa a anterior).</div>
+<h3 id="col-inicio" class="sec3">F.1 - InicioContratoMes</h3>
+<p>Primeiro dia do mes de inicio do contrato do convenio (traz a data da <code>Dim_Convenio</code>).</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[InicioContratoMes]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>InicioContratoMes =
+DATE (
+    YEAR ( RELATED ( Dim_Convenio[DataInicioCiclo] ) );
+    MONTH ( RELATED ( Dim_Convenio[DataInicioCiclo] ) );
+    1
+)</code></pre></div>
+<h3 id="col-meses" class="sec3">F.2 - MesesDesdeInicio</h3>
+<p>Quantos meses inteiros se passaram entre o inicio do contrato e a competencia. Zero no primeiro mes; negativo se a competencia for anterior ao contrato (invalida).</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[MesesDesdeInicio]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>MesesDesdeInicio =
+DATEDIFF ( Fato_Mensal[InicioContratoMes]; Fato_Mensal[Competencia]; MONTH )</code></pre></div>
+<h3 id="col-numciclo" class="sec3">F.3 - NumeroCiclo</h3>
+<p>Ciclo 1 = meses 0 a 11; ciclo 2 = meses 12 a 23; e assim por diante. Vazio quando a competencia e anterior ao contrato.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[NumeroCiclo]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>NumeroCiclo =
+IF (
+    Fato_Mensal[MesesDesdeInicio] &lt; 0;
+    BLANK ();
+    INT ( Fato_Mensal[MesesDesdeInicio] / 12 ) + 1
+)</code></pre></div>
+<h3 id="col-iniciociclo" class="sec3">F.4 - InicioCicloCompetencia</h3>
+<p>Primeiro mes do ciclo ao qual a competencia pertence.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[InicioCicloCompetencia]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>InicioCicloCompetencia =
+IF (
+    ISBLANK ( Fato_Mensal[NumeroCiclo] );
+    BLANK ();
+    EDATE ( Fato_Mensal[InicioContratoMes]; ( Fato_Mensal[NumeroCiclo] - 1 ) * 12 )
+)</code></pre></div>
+<h3 id="col-fimciclo" class="sec3">F.5 - FimCicloCompetencia</h3>
+<p>Ultimo dia do ultimo mes do ciclo.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[FimCicloCompetencia]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>FimCicloCompetencia =
+IF (
+    ISBLANK ( Fato_Mensal[NumeroCiclo] );
+    BLANK ();
+    EOMONTH ( EDATE ( Fato_Mensal[InicioCicloCompetencia]; 11 ); 0 )
+)</code></pre></div>
+<h3 id="col-chaveciclo" class="sec3">F.6 - ChaveCiclo</h3>
+<p>Chave unica que identifica um ciclo especifico de um convenio.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[ChaveCiclo]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>ChaveCiclo =
+IF (
+    ISBLANK ( Fato_Mensal[NumeroCiclo] );
+    "INVALIDO";
+    Fato_Mensal[IdConvenio] &amp; " - Ciclo " &amp; FORMAT ( Fato_Mensal[NumeroCiclo]; "00" )
+)</code></pre></div>
+<h3 id="col-rotulociclo" class="sec3">F.7 - RotuloCiclo</h3>
+<p>Texto amigavel para exibir o ciclo (ex.: <em>Ciclo 1 (jan/25 a dez/25)</em>).</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Coluna: Fato_Mensal[RotuloCiclo]</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>RotuloCiclo =
+IF (
+    ISBLANK ( Fato_Mensal[NumeroCiclo] );
+    "Competencia invalida";
+    "Ciclo " &amp; Fato_Mensal[NumeroCiclo] &amp; " ("
+        &amp; FORMAT ( Fato_Mensal[InicioCicloCompetencia]; "mmm/yy" ) &amp; " a "
+        &amp; FORMAT ( Fato_Mensal[FimCicloCompetencia]; "mmm/yy" ) &amp; ")"
+)</code></pre></div>
+<div class="callout ok"><strong>Como validar</strong>Teste: um convenio iniciado em marco/2025 deve gerar <em>Ciclo 1 (mar/25 a fev/26)</em> para as competencias de mar/2025 a fev/2026 e <em>Ciclo 2 (mar/26 a fev/27)</em> a partir de mar/2026. Competencias anteriores ao contrato ficam como <em>Competencia invalida</em>.</div>
+<h2 id="etapa-medidas-tabela" class="sec2">10. Etapa G - Tabela _Medidas</h2>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Guia <strong>Pagina Inicial</strong> &rarr; <strong>Inserir dados</strong> (ou Modelagem &rarr; Nova tabela). Crie uma tabela com uma unica coluna qualquer e chame de <code>_Medidas</code>.</div>
+<p>Alternativa por DAX (Modelagem &rarr; Nova tabela):</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Tabela: _Medidas</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>_Medidas = ROW ( "Auxiliar"; BLANK () )</code></pre></div>
+<div class="callout note"><strong>Nota tecnica</strong>Depois de criar a primeira medida dentro de <code>_Medidas</code>, voce pode ocultar a coluna auxiliar. Assim a tabela mostra so o icone de calculadora e serve de 'gaveta' das medidas. Para guardar uma medida nessa tabela, com a medida selecionada use <strong>Ferramentas de Medida &rarr; Tabela Inicial &rarr; _Medidas</strong>.</div>
+<h2 id="medidas" class="sec2">11. Etapa H - Medidas DAX (grupos 1 a 10)</h2>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Selecione a tabela <code>_Medidas</code> no painel de dados &rarr; guia <strong>Pagina Inicial</strong> &rarr; <strong>Nova medida</strong>. Cole uma medida por vez. Crie os grupos NA ORDEM abaixo (grupos posteriores usam medidas dos anteriores).</div>
+<div class="callout warn"><strong>Atencao</strong>Nunca use medidas implicitas (arrastar um numero e deixar o Power BI somar). Sempre crie a medida explicita. Evite divisao direta com <code>/</code>: use <code>DIVIDE</code>.</div>
+<h3 id="g1" class="sec3">Grupo 1 - Medidas basicas</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita de Contraprestacoes</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita de Contraprestacoes = SUM ( Fato_Mensal[ReceitaContraprestacoes] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Aporte do Patrocinador</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Aporte do Patrocinador = SUM ( Fato_Mensal[AportePatrocinador] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Outras Receitas</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Outras Receitas = SUM ( Fato_Mensal[OutrasReceitas] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Assistencial Bruta</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Assistencial Bruta = SUM ( Fato_Mensal[DespesaAssistencialBruta] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Recuperacoes Assistenciais</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Recuperacoes Assistenciais = SUM ( Fato_Mensal[RecuperacoesAssistenciais] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Administrativa</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Administrativa = SUM ( Fato_Mensal[DespesaAdministrativa] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Assistencial Liquida</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Assistencial Liquida = [Despesa Assistencial Bruta] - [Recuperacoes Assistenciais]</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita sem Aporte</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita sem Aporte = [Receita de Contraprestacoes] + [Outras Receitas]</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita Total</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita Total = [Receita de Contraprestacoes] + [Aporte do Patrocinador] + [Outras Receitas]</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Total</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Total = [Despesa Assistencial Liquida] + [Despesa Administrativa]</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado = [Receita Total] - [Despesa Total]</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit = MAX ( 0; -[Resultado] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Superavit</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Superavit = MAX ( 0; [Resultado] )</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Objetivo:</strong> as somas brutas do periodo em contexto. <strong>Contexto de filtro:</strong> respeitam convenio e mes selecionados. <strong>Resultado esperado:</strong> em um unico mes, retornam os valores daquele mes; em varios meses, a soma. <strong>Erro comum:</strong> confundir despesa bruta com liquida - o custo real e a <em>liquida</em> (ja descontadas recuperacoes).</div>
+<h3 id="g2" class="sec3">Grupo 2 - Populacao e vidas-mes</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Vidas-Mes</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Vidas-Mes = SUM ( Fato_Mensal[BeneficiariosMedios] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Beneficiarios Medios</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Beneficiarios Medios =
+DIVIDE (
+    SUM ( Fato_Mensal[BeneficiariosMedios] );
+    DISTINCTCOUNT ( Fato_Mensal[Competencia] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: CPEx Assistencial</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>CPEx Assistencial = DIVIDE ( [Despesa Assistencial Liquida]; [Vidas-Mes] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado por Vida-Mes</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado por Vida-Mes = DIVIDE ( [Resultado]; [Vidas-Mes] )</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Vidas-Mes</strong> e a exposicao total (soma dos beneficiarios medios de cada mes). <strong>Beneficiarios Medios</strong> e a media mensal (vidas-mes dividido pelo numero de meses). <strong>Erro comum:</strong> dividir despesa por 'beneficiarios' de um unico mes quando o contexto tem varios meses - por isso usamos vidas-mes no denominador do custo per capita.</div>
+<h3 id="g3" class="sec3">Grupo 3 - Indicadores tecnicos</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Sinistralidade</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Sinistralidade = DIVIDE ( [Despesa Assistencial Liquida]; [Receita de Contraprestacoes] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice Combinado</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice Combinado = DIVIDE ( [Despesa Total]; [Receita Total] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice de Cobertura</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice de Cobertura = DIVIDE ( [Receita Total]; [Despesa Total] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit sobre Receita</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit sobre Receita = DIVIDE ( [Deficit]; [Receita Total] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Necessidade Bruta de Patrocinio</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Necessidade Bruta de Patrocinio = MAX ( 0; [Despesa Total] - [Receita sem Aporte] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Insuficiencia do Aporte</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Insuficiencia do Aporte = MAX ( 0; [Necessidade Bruta de Patrocinio] - [Aporte do Patrocinador] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Excedente do Aporte</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Excedente do Aporte = MAX ( 0; [Aporte do Patrocinador] - [Necessidade Bruta de Patrocinio] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Meta de Sinistralidade</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Meta de Sinistralidade = SELECTEDVALUE ( Dim_Convenio[MetaSinistralidade] )</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Sinistralidade</strong>: quanto da mensalidade vira custo assistencial (o aporte NAO entra no denominador). <strong>Indice Combinado</strong> acima de 1,00 = operacao no vermelho. <strong>Cobertura</strong> abaixo de 1,00x = receita nao cobre a despesa. <strong>Erro comum:</strong> incluir o aporte no denominador da sinistralidade, o que 'maquia' o indicador.</div>
+<h3 id="g4" class="sec3">Grupo 4 - Medidas de 12 meses (janela movel)</h3>
+<p>A janela movel usa a <strong>ultima competencia de CADA convenio</strong>, ignorando qualquer filtro de calendario, mas preservando o convenio da linha. Primeiro as duas medidas-chave:</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Ultima Competencia</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Ultima Competencia =
+CALCULATE (
+    MAX ( Fato_Mensal[Competencia] );
+    REMOVEFILTERS ( Dim_Calendario )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Ultima Competencia (Texto)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Ultima Competencia (Texto) = FORMAT ( [Ultima Competencia]; "mmm/yyyy" )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Meses Disponiveis 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Meses Disponiveis 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    NOT ISBLANK ( Ultima );
+    CALCULATE (
+        DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    );
+    0
+)</code></pre></div>
+<div class="callout warn"><strong>Atencao</strong><code>Ultima Competencia</code> remove o filtro do calendario com <code>REMOVEFILTERS ( Dim_Calendario )</code> mas mantem o convenio. Assim, numa matriz com varios convenios, cada linha usa a SUA propria ultima competencia - nunca a maior competencia global da base.</div>
+<p>Agora as 7 medidas <strong>primitivas</strong> (somas dentro da janela, ja bloqueadas para historico insuficiente). Repare que todas seguem exatamente o mesmo molde.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita de Contraprestacoes 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita de Contraprestacoes 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Receita de Contraprestacoes];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Aporte do Patrocinador 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Aporte do Patrocinador 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Aporte do Patrocinador];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Outras Receitas 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Outras Receitas 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Outras Receitas];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Assistencial Liquida 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Assistencial Liquida 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Despesa Assistencial Liquida];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Administrativa 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Administrativa 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Despesa Administrativa];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Vidas-Mes 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Vidas-Mes 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Vidas-Mes];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Beneficiarios Medios 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Beneficiarios Medios 12M =
+VAR Ultima = [Ultima Competencia]
+VAR Inicio = EDATE ( Ultima; -12 )
+RETURN
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    CALCULATE (
+        [Beneficiarios Medios];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt; Inicio;
+        Fato_Mensal[Competencia] &lt;= Ultima
+    )
+)</code></pre></div>
+<p>As demais 12M sao <strong>compostas</strong> a partir das primitivas (por isso ja herdam o bloqueio de historico insuficiente). As que usam <code>MAX</code> tem a trava explicita, para nao devolverem zero indevido.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita Total 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita Total 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    [Receita de Contraprestacoes 12M] + [Aporte do Patrocinador 12M] + [Outras Receitas 12M]
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita sem Aporte 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita sem Aporte 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    [Receita de Contraprestacoes 12M] + [Outras Receitas 12M]
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Total 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Total 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    [Despesa Assistencial Liquida 12M] + [Despesa Administrativa 12M]
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    [Receita Total 12M] - [Despesa Total 12M]
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    MAX ( 0; -[Resultado 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Superavit 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Superavit 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    MAX ( 0; [Resultado 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Sinistralidade 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Sinistralidade 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    DIVIDE ( [Despesa Assistencial Liquida 12M]; [Receita de Contraprestacoes 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice Combinado 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice Combinado 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    DIVIDE ( [Despesa Total 12M]; [Receita Total 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice de Cobertura 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice de Cobertura 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    DIVIDE ( [Receita Total 12M]; [Despesa Total 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit sobre Receita 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit sobre Receita 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    DIVIDE ( [Deficit 12M]; [Receita Total 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: CPEx Assistencial 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>CPEx Assistencial 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    DIVIDE ( [Despesa Assistencial Liquida 12M]; [Vidas-Mes 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Desvio da Sinistralidade vs Meta 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Desvio da Sinistralidade vs Meta 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    [Sinistralidade 12M] - [Meta de Sinistralidade]
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Objetivo:</strong> fotografia do ultimo ano corrido de cada convenio. <strong>Resultado esperado:</strong> valores preenchidos so quando ha 12 competencias distintas; caso contrario ficam em branco (a medida de Status mostrara 'Historico insuficiente'). <strong>Erro comum:</strong> somar percentuais mensais. Aqui a sinistralidade 12M e a divisao dos acumulados de 12 meses, nunca a media das mensais.</div>
+<h3 id="g5" class="sec3">Grupo 5 - Analise do patrocinador (12M)</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Necessidade Bruta de Patrocinio 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Necessidade Bruta de Patrocinio 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    MAX ( 0; [Despesa Total 12M] - [Receita sem Aporte 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Insuficiencia do Aporte 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Insuficiencia do Aporte 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    MAX ( 0; [Necessidade Bruta de Patrocinio 12M] - [Aporte do Patrocinador 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Excedente do Aporte 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Excedente do Aporte 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    MAX ( 0; [Aporte do Patrocinador 12M] - [Necessidade Bruta de Patrocinio 12M] )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Aporte Adicional Medio Mensal 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Aporte Adicional Medio Mensal 12M =
+IF (
+    [Meses Disponiveis 12M] &gt;= 12;
+    DIVIDE ( [Insuficiencia do Aporte 12M]; 12 )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Reajuste Necessario do Aporte 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Reajuste Necessario do Aporte 12M =
+VAR Meses = [Meses Disponiveis 12M]
+VAR Aporte = [Aporte do Patrocinador 12M]
+VAR Insuf = [Insuficiencia do Aporte 12M]
+RETURN
+IF (
+    Meses &lt; 12;
+    BLANK ();
+    IF (
+        Aporte = 0;
+        IF ( Insuf &gt; 0; BLANK (); 0 );
+        DIVIDE ( Insuf; Aporte )
+    )
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Necessidade Bruta</strong>: subsidio que zeraria o resultado. <strong>Insuficiencia</strong>: quanto ainda falta alem do aporte ja pago. <strong>Aporte Adicional Medio Mensal</strong>: divide a insuficiencia anual por 12 - e o valor a incluir na proxima negociacao. <strong>Reajuste Necessario</strong>: percentual de aumento do aporte. Quando o aporte foi zero e ainda ha insuficiencia, o percentual fica em branco (nao existe base para calcular %), evitando divisao por zero.</div>
+<h3 id="g6" class="sec3">Grupo 6 - Classificacao (status e cor)</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Status do Equilibrio 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Status do Equilibrio 12M =
+VAR Meses = [Meses Disponiveis 12M]
+VAR Def = [Deficit 12M]
+VAR DefRel = [Deficit sobre Receita 12M]
+VAR LimAt = MAX ( Parametros_Gerais[LimiteAtencao] )
+VAR LimCrit = MAX ( Parametros_Gerais[LimiteCritico] )
+RETURN
+SWITCH (
+    TRUE ();
+    Meses &lt; 12; "Historico insuficiente";
+    Def &lt;= 0; "Equilibrado";
+    DefRel &lt;= LimAt; "Atencao";
+    DefRel &lt;= LimCrit; "Critico";
+    "Critico severo"
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Cor do Status 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Cor do Status 12M =
+SWITCH (
+    [Status do Equilibrio 12M];
+    "Equilibrado"; "#2E9E5B";
+    "Atencao"; "#E5A100";
+    "Critico"; "#E5662E";
+    "Critico severo"; "#B22222";
+    "Historico insuficiente"; "#8A8A8A";
+    "#8A8A8A"
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong>O status traduz numeros em semaforo. A cor hexadecimal alimenta a formatacao condicional 'Formatacao por valor de campo' (etapa J). <strong>Erro comum:</strong> comparar o deficit absoluto em vez do relativo (deficit sobre receita) - convenios grandes teriam sempre o pior status. Por isso a classificacao usa o percentual.</div>
+<h3 id="g7" class="sec3">Grupo 7 - Evolucao movel (por competencia)</h3>
+<p>Estas medidas sao plotadas ao longo do tempo (eixo = <code>Dim_Calendario[MesAno]</code>). Para cada mes do eixo, calculam a janela dos 12 meses que terminam naquele mes.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado Movel 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado Movel 12M =
+VAR MesRef = DATE ( YEAR ( MAX ( Dim_Calendario[Data] ) ); MONTH ( MAX ( Dim_Calendario[Data] ) ); 1 )
+VAR Inicio = EDATE ( MesRef; -11 )
+VAR Meses =
+    CALCULATE (
+        DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+VAR Valor =
+    CALCULATE (
+        [Resultado];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+RETURN
+IF ( Meses &gt;= 12; Valor )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit Movel 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit Movel 12M =
+VAR MesRef = DATE ( YEAR ( MAX ( Dim_Calendario[Data] ) ); MONTH ( MAX ( Dim_Calendario[Data] ) ); 1 )
+VAR Inicio = EDATE ( MesRef; -11 )
+VAR Meses =
+    CALCULATE (
+        DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+VAR Valor =
+    CALCULATE (
+        [Resultado];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+RETURN
+IF ( Meses &gt;= 12; MAX ( 0; -Valor ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Sinistralidade Movel 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Sinistralidade Movel 12M =
+VAR MesRef = DATE ( YEAR ( MAX ( Dim_Calendario[Data] ) ); MONTH ( MAX ( Dim_Calendario[Data] ) ); 1 )
+VAR Inicio = EDATE ( MesRef; -11 )
+VAR Meses =
+    CALCULATE (
+        DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+VAR Valor =
+    CALCULATE (
+        DIVIDE ( [Despesa Assistencial Liquida]; [Receita de Contraprestacoes] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+RETURN
+IF ( Meses &gt;= 12; Valor )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice Combinado Movel 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice Combinado Movel 12M =
+VAR MesRef = DATE ( YEAR ( MAX ( Dim_Calendario[Data] ) ); MONTH ( MAX ( Dim_Calendario[Data] ) ); 1 )
+VAR Inicio = EDATE ( MesRef; -11 )
+VAR Meses =
+    CALCULATE (
+        DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+VAR Valor =
+    CALCULATE (
+        DIVIDE ( [Despesa Total]; [Receita Total] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= Inicio;
+        Fato_Mensal[Competencia] &lt;= MesRef
+    )
+RETURN
+IF ( Meses &gt;= 12; Valor )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Competencias na Janela Movel</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Competencias na Janela Movel =
+VAR MesRef = DATE ( YEAR ( MAX ( Dim_Calendario[Data] ) ); MONTH ( MAX ( Dim_Calendario[Data] ) ); 1 )
+VAR Inicio = EDATE ( MesRef; -11 )
+RETURN
+CALCULATE (
+    DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+    REMOVEFILTERS ( Dim_Calendario );
+    Fato_Mensal[Competencia] &gt;= Inicio;
+    Fato_Mensal[Competencia] &lt;= MesRef
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado 12M Anterior</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado 12M Anterior =
+VAR MesRef = DATE ( YEAR ( MAX ( Dim_Calendario[Data] ) ); MONTH ( MAX ( Dim_Calendario[Data] ) ); 1 )
+VAR FimAnterior = EDATE ( MesRef; -12 )
+VAR InicioAnterior = EDATE ( MesRef; -23 )
+VAR Meses =
+    CALCULATE (
+        DISTINCTCOUNT ( Fato_Mensal[Competencia] );
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= InicioAnterior;
+        Fato_Mensal[Competencia] &lt;= FimAnterior
+    )
+VAR Valor =
+    CALCULATE (
+        [Resultado];
+        REMOVEFILTERS ( Dim_Calendario );
+        Fato_Mensal[Competencia] &gt;= InicioAnterior;
+        Fato_Mensal[Competencia] &lt;= FimAnterior
+    )
+RETURN
+IF ( Meses &gt;= 12; Valor )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Variacao Absoluta vs Ciclo Movel Anterior</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Variacao Absoluta vs Ciclo Movel Anterior =
+[Resultado Movel 12M] - [Resultado 12M Anterior]</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Variacao Percentual vs Ciclo Movel Anterior</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Variacao Percentual vs Ciclo Movel Anterior =
+DIVIDE (
+    [Variacao Absoluta vs Ciclo Movel Anterior];
+    ABS ( [Resultado 12M Anterior] )
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong>Como interpretar a evolucao movel: <strong>Deterioracao</strong> = Resultado Movel 12M caindo mes a mes (variacao negativa). <strong>Recuperacao</strong> = Resultado Movel 12M subindo. <strong>Deficit persistente</strong> = deficit movel positivo por varios meses seguidos. <strong>Deficit pontual</strong> = um unico mes deficitario que logo volta ao equilibrio. <strong>Aumento da sinistralidade</strong> = Sinistralidade Movel 12M em tendencia de alta. <strong>Crescimento insuficiente do aporte</strong> = resultado piora mesmo com aporte estavel ou crescendo menos que a despesa.</div>
+<h3 id="g8" class="sec3">Grupo 8 - Ciclo contratual fixo</h3>
+<p>No ciclo, o filtro vem das colunas de ciclo (etapa F) colocadas no visual - por isso removemos o calendario, mantendo apenas o recorte do ciclo.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Competencias no Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Competencias no Ciclo =
+CALCULATE ( DISTINCTCOUNT ( Fato_Mensal[Competencia] ); REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita Total do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita Total do Ciclo =
+CALCULATE ( [Receita Total]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Aporte do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Aporte do Ciclo =
+CALCULATE ( [Aporte do Patrocinador]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Assistencial do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Assistencial do Ciclo =
+CALCULATE ( [Despesa Assistencial Liquida]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Administrativa do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Administrativa do Ciclo =
+CALCULATE ( [Despesa Administrativa]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Total do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Total do Ciclo =
+CALCULATE ( [Despesa Total]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado do Ciclo =
+CALCULATE ( [Resultado]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Sinistralidade do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Sinistralidade do Ciclo =
+CALCULATE (
+    DIVIDE ( [Despesa Assistencial Liquida]; [Receita de Contraprestacoes] );
+    REMOVEFILTERS ( Dim_Calendario )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice Combinado do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice Combinado do Ciclo =
+CALCULATE (
+    DIVIDE ( [Despesa Total]; [Receita Total] );
+    REMOVEFILTERS ( Dim_Calendario )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Necessidade de Aporte do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Necessidade de Aporte do Ciclo =
+CALCULATE ( [Insuficiencia do Aporte]; REMOVEFILTERS ( Dim_Calendario ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit Oficial do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit Oficial do Ciclo =
+IF ( [Competencias no Ciclo] = 12; MAX ( 0; -[Resultado do Ciclo] ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Superavit Oficial do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Superavit Oficial do Ciclo =
+IF ( [Competencias no Ciclo] = 12; MAX ( 0; [Resultado do Ciclo] ) )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Status do Ciclo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Status do Ciclo =
+VAR N = [Competencias no Ciclo]
+VAR Res = [Resultado do Ciclo]
+VAR Rec = [Receita Total do Ciclo]
+VAR DefRel = DIVIDE ( MAX ( 0; -Res ); Rec )
+VAR LimAt = MAX ( Parametros_Gerais[LimiteAtencao] )
+VAR LimCrit = MAX ( Parametros_Gerais[LimiteCritico] )
+RETURN
+SWITCH (
+    TRUE ();
+    N &lt; 12; "Ciclo em andamento";
+    Res &gt;= 0; "Equilibrado";
+    DefRel &lt;= LimAt; "Atencao";
+    DefRel &lt;= LimCrit; "Critico";
+    "Critico severo"
+)</code></pre></div>
+<div class="callout warn"><strong>Atencao</strong>O <strong>Deficit/Superavit Oficial do Ciclo</strong> so aparece com exatamente 12 competencias. Ciclos incompletos ficam como <em>Ciclo em andamento</em> (medida em branco no oficial). Filtre sempre <code>RotuloCiclo &ne; 'Competencia invalida'</code> nos visuais de ciclo.</div>
+<h3 id="g9" class="sec3">Grupo 9 - Comparacao entre convenios</h3>
+<p>Na pagina comparativa, cada linha e um convenio (usando sua propria ultima competencia). Para que a linha de TOTAL some corretamente e os percentuais nao sejam somados, use as medidas <em>Consolidado</em> abaixo, que iteram convenio a convenio.</p>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita Total 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita Total 12M (Consolidado) =
+SUMX ( VALUES ( Dim_Convenio[IdConvenio] ); [Receita Total 12M] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Total 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Total 12M (Consolidado) =
+SUMX ( VALUES ( Dim_Convenio[IdConvenio] ); [Despesa Total 12M] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado 12M (Consolidado) =
+SUMX ( VALUES ( Dim_Convenio[IdConvenio] ); [Resultado 12M] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Deficit 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Deficit 12M (Consolidado) =
+SUMX ( VALUES ( Dim_Convenio[IdConvenio] ); [Deficit 12M] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita de Contraprestacoes 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita de Contraprestacoes 12M (Consolidado) =
+SUMX ( VALUES ( Dim_Convenio[IdConvenio] ); [Receita de Contraprestacoes 12M] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Despesa Assistencial Liquida 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Despesa Assistencial Liquida 12M (Consolidado) =
+SUMX ( VALUES ( Dim_Convenio[IdConvenio] ); [Despesa Assistencial Liquida 12M] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Sinistralidade 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Sinistralidade 12M (Consolidado) =
+DIVIDE (
+    [Despesa Assistencial Liquida 12M (Consolidado)];
+    [Receita de Contraprestacoes 12M (Consolidado)]
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Indice Combinado 12M (Consolidado)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Indice Combinado 12M (Consolidado) =
+DIVIDE (
+    [Despesa Total 12M (Consolidado)];
+    [Receita Total 12M (Consolidado)]
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Ranking Deficit 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Ranking Deficit 12M =
+IF (
+    NOT ISBLANK ( [Deficit 12M] );
+    RANKX ( ALLSELECTED ( Dim_Convenio[IdConvenio] ); [Deficit 12M]; ; DESC; DENSE )
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Ranking Sinistralidade 12M</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Ranking Sinistralidade 12M =
+IF (
+    NOT ISBLANK ( [Sinistralidade 12M] );
+    RANKX ( ALLSELECTED ( Dim_Convenio[IdConvenio] ); [Sinistralidade 12M]; ; DESC; DENSE )
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Por que Consolidado?</strong> A medida <code>[Deficit 12M]</code> normal, na linha de total da matriz, usaria a maior competencia global e uma unica janela - resultado errado. O <code>SUMX ( VALUES ( ... ) )</code> forca o Power BI a calcular convenio por convenio e somar, respeitando a ultima competencia de cada um. Para taxas (sinistralidade, indice combinado), o consolidado divide os acumulados - nunca soma percentuais.</div>
+<h3 id="g10" class="sec3">Grupo 10 - Textos explicativos automaticos</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Texto Resumo Executivo</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Texto Resumo Executivo =
+VAR Meses = [Meses Disponiveis 12M]
+VAR NomeConv = SELECTEDVALUE ( Dim_Convenio[Convenio]; "o convenio selecionado" )
+VAR Ultima = [Ultima Competencia]
+VAR MesRef = FORMAT ( Ultima; "mmmm 'de' yyyy" )
+VAR Rec = [Receita Total 12M]
+VAR Desp = [Despesa Total 12M]
+VAR Res = [Resultado 12M]
+VAR Sin = [Sinistralidade 12M]
+VAR Meta = [Meta de Sinistralidade]
+VAR DesvioPP = ( Sin - Meta ) * 100
+VAR SituacaoResultado =
+    IF (
+        Res &lt; 0;
+        "resultando em deficit de " &amp; FORMAT ( -Res; "R$ #.##0,00" );
+        "resultando em superavit de " &amp; FORMAT ( Res; "R$ #.##0,00" )
+    )
+VAR SituacaoMeta =
+    IF (
+        DesvioPP &gt;= 0;
+        "ficando " &amp; FORMAT ( DesvioPP; "0,0" ) &amp; " pontos percentuais acima da meta contratual";
+        "ficando " &amp; FORMAT ( -DesvioPP; "0,0" ) &amp; " pontos percentuais abaixo da meta contratual"
+    )
+RETURN
+IF (
+    Meses &lt; 12;
+    "O convenio " &amp; NomeConv &amp; " ainda nao possui 12 competencias completas (foram encontradas "
+        &amp; Meses &amp; "). Historico insuficiente para a janela movel de 12 meses.";
+    "No periodo de 12 meses encerrado em " &amp; MesRef &amp; ", o convenio " &amp; NomeConv
+        &amp; " apresentou receita total de " &amp; FORMAT ( Rec; "R$ #.##0,00" )
+        &amp; " e despesa total de " &amp; FORMAT ( Desp; "R$ #.##0,00" ) &amp; ", " &amp; SituacaoResultado
+        &amp; ". A sinistralidade foi de " &amp; FORMAT ( Sin; "0,0%" ) &amp; ", " &amp; SituacaoMeta &amp; "."
+)</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Texto Diagnostico do Patrocinio</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Texto Diagnostico do Patrocinio =
+VAR Meses = [Meses Disponiveis 12M]
+VAR Sin = [Sinistralidade 12M]
+VAR Meta = [Meta de Sinistralidade]
+VAR PesoAdmin = DIVIDE ( [Despesa Administrativa 12M]; [Receita Total 12M] )
+VAR Insuf = [Insuficiencia do Aporte 12M]
+RETURN
+IF (
+    Meses &lt; 12;
+    "Historico insuficiente para diagnostico.";
+    SWITCH (
+        TRUE ();
+        Insuf &lt;= 0; "O aporte realizado foi suficiente para cobrir a necessidade de patrocinio do periodo.";
+        Sin &gt; Meta; "O deficit decorre principalmente de sinistralidade acima da meta: a despesa assistencial consome mais receita de contraprestacoes do que o previsto.";
+        PesoAdmin &gt; 0,15; "O deficit esta associado a despesas administrativas elevadas em relacao a receita total.";
+        "O deficit decorre de receita insuficiente dos beneficiarios frente a despesa total, exigindo recomposicao do aporte."
+    )
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Objetivo:</strong> gerar frases prontas para quem nao domina atuaria. Coloque a medida em um visual de <em>Cartao</em> (para uma linha) ou <em>Cartao de varias linhas</em>. <strong>Erro comum:</strong> esquecer as aspas simples em <code>'de'</code> dentro do FORMAT de data - sem elas o 'd' vira dia.</div>
+<h3 id="g11" class="sec3">Medidas auxiliares para o detalhamento mensal (Pagina 5)</h3>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Receita por Beneficiario</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Receita por Beneficiario =
+DIVIDE ( [Receita Total]; [Beneficiarios Medios] )</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">DAX</span><span class="code-cap">Medida: Resultado Acumulado</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>Resultado Acumulado =
+CALCULATE (
+    [Resultado];
+    FILTER (
+        ALLSELECTED ( Dim_Calendario[Data] );
+        Dim_Calendario[Data] &lt;= MAX ( Dim_Calendario[Data] )
+    )
+)</code></pre></div>
+<div class="callout gestao"><strong>Leitura gerencial</strong><strong>Receita por Beneficiario</strong>: ticket medio por vida no mes. <strong>Resultado Acumulado</strong>: soma progressiva do resultado ao longo dos meses selecionados - ideal para ver quando o convenio 'virou' para o vermelho. <code>ALLSELECTED</code> respeita os filtros da pagina mas ignora o contexto de linha do proprio grafico, permitindo o acumulado correr mes a mes.</div>
+<h2 id="paginas" class="sec2">12. Etapa I - Paginas do relatorio</h2>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Volte a Exibicao de Relatorio (primeiro icone). Use a barra inferior de <strong>abas de pagina</strong> para criar 6 paginas (botao +). Arraste os visuais do painel <strong>Visualizacoes</strong> e solte os campos/medidas indicados.</div>
+<h3 id="pag1" class="sec3">Pagina 1 - Visao Executiva</h3>
+<p><strong>Segmentadores</strong> (visual 'Segmentacao de dados'):</p>
+<ul><li>Convenio &rarr; <code>Dim_Convenio[Convenio]</code></li><li>Patrocinador &rarr; <code>Dim_Convenio[Patrocinador]</code></li><li>Competencia final &rarr; <code>Dim_Calendario[MesAno]</code> (opcional, para simular fechamento passado)</li><li>Status do equilibrio &rarr; use a medida <code>[Status do Equilibrio 12M]</code> num visual de filtro, ou crie um segmentador sobre um convenio agrupado por status.</li></ul>
+<p><strong>Cartoes</strong> (visual 'Cartao'):</p>
+<ul><li>Ultima competencia &rarr; <code>[Ultima Competencia (Texto)]</code></li><li>Meses disponiveis &rarr; <code>[Meses Disponiveis 12M]</code></li><li>Receita total 12M &rarr; <code>[Receita Total 12M]</code></li><li>Despesa total 12M &rarr; <code>[Despesa Total 12M]</code></li><li>Resultado 12M &rarr; <code>[Resultado 12M]</code></li><li>Deficit do patrocinador &rarr; <code>[Insuficiencia do Aporte 12M]</code></li><li>Sinistralidade 12M &rarr; <code>[Sinistralidade 12M]</code></li><li>Indice combinado 12M &rarr; <code>[Indice Combinado 12M]</code></li><li>Beneficiarios medios &rarr; <code>[Beneficiarios Medios 12M]</code></li><li>Aporte adicional medio mensal &rarr; <code>[Aporte Adicional Medio Mensal 12M]</code></li><li>Status do equilibrio &rarr; <code>[Status do Equilibrio 12M]</code></li></ul>
+<p><strong>Graficos:</strong></p>
+<ul><li>Evolucao do resultado movel 12M: grafico de linhas, eixo <code>MesAno</code>, valor <code>[Resultado Movel 12M]</code>.</li><li>Evolucao da sinistralidade movel: linhas, eixo <code>MesAno</code>, valor <code>[Sinistralidade Movel 12M]</code>.</li><li>Receita total vs despesa total: colunas agrupadas, eixo <code>MesAno</code>, valores <code>[Receita Total]</code> e <code>[Despesa Total]</code>.</li><li>Aporte realizado vs necessidade: colunas, valores <code>[Aporte do Patrocinador 12M]</code> e <code>[Necessidade Bruta de Patrocinio 12M]</code>.</li><li>Composicao da despesa: rosca/pizza com <code>[Despesa Assistencial Liquida 12M]</code> e <code>[Despesa Administrativa 12M]</code>.</li><li>Composicao da receita: rosca/pizza com <code>[Receita de Contraprestacoes 12M]</code>, <code>[Aporte do Patrocinador 12M]</code> e <code>[Outras Receitas 12M]</code>.</li></ul>
+<p><strong>Texto explicativo automatico:</strong> visual 'Cartao de varias linhas' (ou 'Cartao') com a medida <code>[Texto Resumo Executivo]</code>.</p>
+<div class="callout gestao"><strong>Leitura gerencial</strong>Coloque um segmentador de convenio de selecao unica no topo. Como as medidas 12M usam a ultima competencia de cada convenio, ao trocar o convenio todos os cartoes e o texto se atualizam automaticamente.</div>
+<h3 id="pag2" class="sec3">Pagina 2 - Comparativo dos convenios</h3>
+<p>Visual 'Matriz'. Em <strong>Linhas</strong>: <code>Dim_Convenio[Convenio]</code> e <code>Dim_Convenio[Patrocinador]</code>. Em <strong>Valores</strong> (use as versoes Consolidado nas colunas somaveis para o total ficar correto):</p>
+<ul><li><code>[Ultima Competencia (Texto)]</code></li><li><code>[Meses Disponiveis 12M]</code></li><li><code>[Beneficiarios Medios 12M]</code></li><li><code>[Receita Total 12M (Consolidado)]</code></li><li><code>[Despesa Total 12M (Consolidado)]</code></li><li><code>[Resultado 12M (Consolidado)]</code></li><li><code>[Deficit 12M (Consolidado)]</code></li><li><code>[Deficit sobre Receita 12M]</code></li><li><code>[Sinistralidade 12M (Consolidado)]</code></li><li><code>[Meta de Sinistralidade]</code></li><li><code>[Indice Combinado 12M (Consolidado)]</code></li><li><code>[Status do Equilibrio 12M]</code></li></ul>
+<ul><li>Ranking dos maiores deficits: matriz/tabela ordenada por <code>[Deficit 12M]</code> desc, ou coluna <code>[Ranking Deficit 12M]</code>.</li><li>Ranking das maiores sinistralidades: coluna <code>[Ranking Sinistralidade 12M]</code>.</li><li>Dispersao sinistralidade x beneficiarios: grafico de dispersao, X = <code>[Beneficiarios Medios 12M]</code>, Y = <code>[Sinistralidade 12M]</code>, detalhes = <code>Convenio</code>.</li><li>Dispersao deficit% x tamanho: X = <code>[Receita Total 12M]</code>, Y = <code>[Deficit sobre Receita 12M]</code>, detalhes = <code>Convenio</code>.</li><li>Formatacao condicional por status: veja etapa J (cor de fundo por <code>[Cor do Status 12M]</code>).</li></ul>
+<h3 id="pag3" class="sec3">Pagina 3 - Analise do patrocinio</h3>
+<ul><li>Cartoes: <code>[Receita sem Aporte 12M]</code>, <code>[Necessidade Bruta de Patrocinio 12M]</code>, <code>[Aporte do Patrocinador 12M]</code>, <code>[Insuficiencia do Aporte 12M]</code>, <code>[Excedente do Aporte 12M]</code>, <code>[Aporte Adicional Medio Mensal 12M]</code>, <code>[Reajuste Necessario do Aporte 12M]</code> (percentual de recomposicao).</li><li>Grafico de colunas comparando <code>[Necessidade Bruta de Patrocinio 12M]</code>, <code>[Aporte do Patrocinador 12M]</code> e <code>[Insuficiencia do Aporte 12M]</code>.</li><li>Cartao com <code>[Texto Diagnostico do Patrocinio]</code>.</li></ul>
+<div class="callout gestao"><strong>Leitura gerencial</strong>Como descobrir a causa do deficit: (1) <strong>aporte abaixo do necessario</strong> = Insuficiencia &gt; 0 com sinistralidade dentro da meta; (2) <strong>despesa assistencial excessiva</strong> = Sinistralidade 12M acima da meta; (3) <strong>receita insuficiente dos beneficiarios</strong> = Receita por Beneficiario baixa/estagnada; (4) <strong>despesa administrativa elevada</strong> = peso administrativo alto na composicao; (5) <strong>reducao da populacao</strong> = Beneficiarios Medios caindo; (6) <strong>aumento do custo por beneficiario</strong> = CPEx Assistencial 12M subindo.</div>
+<h3 id="pag4" class="sec3">Pagina 4 - Ciclo contratual</h3>
+<p>Matriz com <code>Fato_Mensal[RotuloCiclo]</code> (ou <code>NumeroCiclo</code>) nas linhas. Filtre a pagina para <code>RotuloCiclo &ne; "Competencia invalida"</code>. Valores:</p>
+<ul><li><code>NumeroCiclo</code>, <code>InicioCicloCompetencia</code>, <code>FimCicloCompetencia</code></li><li><code>[Competencias no Ciclo]</code>, <code>[Receita Total do Ciclo]</code>, <code>[Aporte do Ciclo]</code>, <code>[Despesa Assistencial do Ciclo]</code>, <code>[Despesa Administrativa do Ciclo]</code>, <code>[Resultado do Ciclo]</code>, <code>[Deficit Oficial do Ciclo]</code>, <code>[Superavit Oficial do Ciclo]</code>, <code>[Sinistralidade do Ciclo]</code>, <code>[Indice Combinado do Ciclo]</code>, <code>[Status do Ciclo]</code>.</li><li>Comparacao com os dois ciclos anteriores: coloque <code>RotuloCiclo</code> no eixo de um grafico de colunas com <code>[Resultado do Ciclo]</code> - os ciclos aparecem lado a lado.</li></ul>
+<h3 id="pag5" class="sec3">Pagina 5 - Detalhamento mensal</h3>
+<p>Matriz com <code>Dim_Calendario[MesAno]</code> nas linhas (selecione um convenio no segmentador). Valores: <code>[Beneficiarios Medios]</code>, <code>[Receita de Contraprestacoes]</code>, <code>[Aporte do Patrocinador]</code>, <code>[Outras Receitas]</code>, <code>[Receita Total]</code>, <code>[Despesa Assistencial Bruta]</code>, <code>[Recuperacoes Assistenciais]</code>, <code>[Despesa Assistencial Liquida]</code>, <code>[Despesa Administrativa]</code>, <code>[Despesa Total]</code>, <code>[Resultado]</code>, <code>[Sinistralidade]</code>, <code>[Indice Combinado]</code>, <code>[CPEx Assistencial]</code>.</p>
+<ul><li>Evolucao de beneficiarios: linhas, valor <code>[Beneficiarios Medios]</code>.</li><li>Receita por beneficiario: linhas, valor <code>[Receita por Beneficiario]</code>.</li><li>Custo assistencial por beneficiario: linhas, valor <code>[CPEx Assistencial]</code>.</li><li>Sinistralidade mensal: linhas, valor <code>[Sinistralidade]</code>.</li><li>Resultado mensal: colunas, valor <code>[Resultado]</code>.</li><li>Resultado acumulado: linhas, valor <code>[Resultado Acumulado]</code>.</li></ul>
+<h3 id="pag6" class="sec3">Pagina 6 - Qualidade da base</h3>
+<p>Traga a consulta <code>QA_ControleQualidade</code> como tabela e mostre-a inteira (visual 'Tabela'). Complemente com cartoes:</p>
+<ul><li>Quantidade de duplicidades, convenios sem cadastro, meses ausentes, valores negativos, datas invalidas, convenios sem meta, convenios sem inicio de ciclo (cada um lido da tabela QA).</li><li>Ultima data de atualizacao: cartao com uma medida <code>Ultima Atualizacao = MAX ( Fato_Mensal[DataCarga] )</code>.</li></ul>
+<div class="callout note"><strong>Nota tecnica</strong>Crie tambem a medida auxiliar: <code>Ultima Atualizacao = MAX ( Fato_Mensal[DataCarga] )</code> na tabela _Medidas para alimentar o cartao de ultima atualizacao.</div>
+<h2 id="visual" class="sec2">13. Etapa J - Formatacao e identidade visual</h2>
+<p>Layout sugerido: cabecalho azul institucional, cartoes claros com titulo em maiusculas, graficos limpos, semaforo de cores por status.</p>
+<div class="paleta">
+<div class="swatch"><span style="background:#2E9E5B"></span>#2E9E5B<br><small>Equilibrado</small></div>
+<div class="swatch"><span style="background:#E5A100"></span>#E5A100<br><small>Atencao</small></div>
+<div class="swatch"><span style="background:#E5662E"></span>#E5662E<br><small>Critico</small></div>
+<div class="swatch"><span style="background:#B22222"></span>#B22222<br><small>Critico severo</small></div>
+<div class="swatch"><span style="background:#8A8A8A"></span>#8A8A8A<br><small>Insuficiente / em andamento</small></div>
+<div class="swatch"><span style="background:#1A4F78"></span>#1A4F78<br><small>Institucional</small></div>
+<div class="swatch"><span style="background:#2D6A9F"></span>#2D6A9F<br><small>Destaque</small></div>
+</div>
+<h3 id="visual-cond" class="sec3">Formatacao condicional por valor de campo</h3>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Selecione a matriz &rarr; painel <strong>Formatar visual</strong> &rarr; <strong>Celulas</strong> (ou Elementos/Cor de fundo) &rarr; abra a formatacao condicional (fx) &rarr; em <strong>Formatar estilo</strong> escolha <strong>Valor do campo</strong> &rarr; selecione a medida <code>[Cor do Status 12M]</code>.</div>
+<div class="callout ok"><strong>Como validar</strong>As celulas/linhas passam a colorir automaticamente conforme o status. O mesmo vale para a cor da fonte dos cartoes (fx &rarr; Valor do campo &rarr; [Cor do Status 12M]).</div>
+<h3 id="visual-fmt" class="sec3">Formatos dos campos</h3>
+<ul><li>Valores financeiros: formato Moeda, simbolo R$, 2 casas (ou 0 casas para milhoes). Em medidas, use <em>Ferramentas de Medida &rarr; Formato &rarr; Moeda</em>.</li><li>Percentuais: 1 casa decimal (ex.: 94,3%).</li><li>Competencias: <code>mmm/aaaa</code> (mai/2026).</li><li>Indice de cobertura: personalizado <code>0,00"x"</code> (ex.: 0,97x).</li><li>Valores por beneficiario: Moeda R$ com 2 casas.</li></ul>
+<div class="callout note"><strong>Nota tecnica</strong>Para formatar o indice de cobertura como 0,00x: selecione a medida &rarr; Ferramentas de Medida &rarr; Formato &rarr; Personalizado &rarr; digite <code>0,00"x"</code>.</div>
+<h2 id="validacoes" class="sec2">14. Etapa K - Roteiro de validacao</h2>
+<p>Faca estes 13 testes antes de liberar o relatorio. Use os dados ficticios da etapa L, cujos resultados esperados voce ja conhece.</p>
+<ol><li>Resultado = Receita Total &minus; Despesa Total (confira num mes qualquer).</li><li>Deficit = MAX(0; &minus;Resultado): quando o resultado e positivo, deficit deve ser 0.</li><li>Superavit = MAX(0; Resultado): quando o resultado e negativo, superavit deve ser 0.</li><li>Sinistralidade nao usa aporte: aumente o aporte ficticio e confirme que a sinistralidade NAO muda.</li><li>Indice combinado usa receita total: confirme Despesa Total / Receita Total.</li><li>Janela 12M tem 12 competencias: <code>[Meses Disponiveis 12M]</code> = 12 para convenios com &ge; 12 meses.</li><li>Ciclo oficial tem exatamente 12: <code>[Deficit Oficial do Ciclo]</code> so aparece no ciclo completo.</li><li>Cada convenio usa sua ultima competencia: na matriz, os dois convenios devem mostrar competencias finais diferentes (fev/2026 e abr/2026 no exemplo).</li><li>Sem soma de percentuais: a sinistralidade 12M deve bater com Despesa Assist. Liquida 12M / Receita Contraprestacoes 12M, e nao com a media das mensais.</li><li>Total da matriz = soma dos convenios: o total de <code>[Deficit 12M (Consolidado)]</code> = soma dos deficits individuais.</li><li>Filtro de calendario nao muda os 12M: aplique um filtro de mes e confirme que os cartoes 12M nao se alteram (pois usam REMOVEFILTERS do calendario).</li><li>Convenios com &lt; 12 meses: status = 'Historico insuficiente' e cartoes 12M em branco.</li><li>Ciclos incompletos: status = 'Ciclo em andamento' e oficial em branco.</li></ol>
+<h2 id="dados" class="sec2">15. Etapa L - Dados ficticios para teste</h2>
+<p>Dois convenios com inicios diferentes e 14 competencias cada (um ciclo completo + inicio do seguinte). CONV-0001 comeca a deteriorar (despesa crescente) e fica em <em>Atencao</em>; CONV-0002 fica equilibrado/superavitario.</p>
+<div class="callout onde"><strong>Onde fazer no Power BI</strong>Crie duas consultas em branco no Power Query: <code>Dim_Convenio</code> e <code>Fato_Mensal</code> (substituindo as vazias da etapa A, ou aponte a etapa B para <code>Fato_Mensal_Origem</code> = esta tabela). Cole os codigos abaixo no Editor Avancado.</div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Dim_Convenio (dados ficticios)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    Fonte = Table.FromRecords({
+        [IdConvenio = "CONV-0001", Convenio = "Prefeitura Municipal de Exemplo",
+         Patrocinador = "Prefeitura Municipal de Exemplo", Contrato = "Termo no 001/2026",
+         DataInicioCiclo = #date(2025, 1, 1), MetaSinistralidade = 0.88, MetaIndiceCombinado = 1.00,
+         MetaResultadoCiclo = 0, Ativo = "Sim", Observacao = "Convenio exemplo em atencao"],
+        [IdConvenio = "CONV-0002", Convenio = "Instituto Saude Exemplo",
+         Patrocinador = "Fundacao Exemplo", Contrato = "Termo no 002/2026",
+         DataInicioCiclo = #date(2025, 3, 1), MetaSinistralidade = 0.85, MetaIndiceCombinado = 1.00,
+         MetaResultadoCiclo = 0, Ativo = "Sim", Observacao = "Convenio exemplo equilibrado"]
+    }),
+    Tipos = Table.TransformColumnTypes(
+        Fonte,
+        {
+            {"IdConvenio", type text}, {"Convenio", type text}, {"Patrocinador", type text},
+            {"Contrato", type text}, {"DataInicioCiclo", type date}, {"MetaSinistralidade", type number},
+            {"MetaIndiceCombinado", type number}, {"MetaResultadoCiclo", type number},
+            {"Ativo", type text}, {"Observacao", type text}
+        }
+    )
+in
+    Tipos</code></pre></div>
+<div class="codewrap"><div class="code-head"><span class="code-lang">Power Query (M)</span><span class="code-cap">Fato_Mensal (dados ficticios - 28 linhas)</span><button class="btn-copy" onclick="copiar(this)">Copiar</button></div><pre><code>let
+    Conv1 = List.Transform(
+        {0 .. 13},
+        (i) =&gt;
+            [
+                IdConvenio = "CONV-0001",
+                Competencia = Date.AddMonths(#date(2025, 1, 1), i),
+                BeneficiariosMedios = 1000,
+                ReceitaContraprestacoes = 200000,
+                AportePatrocinador = 15000,
+                OutrasReceitas = 1000,
+                DespesaAssistencialBruta = 185000 + i * 2000,
+                RecuperacoesAssistenciais = 2000,
+                DespesaAdministrativa = 30000,
+                Observacao = "Dados ficticios",
+                DataCarga = #date(2026, 3, 1)
+            ]
+    ),
+    Conv2 = List.Transform(
+        {0 .. 13},
+        (i) =&gt;
+            [
+                IdConvenio = "CONV-0002",
+                Competencia = Date.AddMonths(#date(2025, 3, 1), i),
+                BeneficiariosMedios = 500,
+                ReceitaContraprestacoes = 120000,
+                AportePatrocinador = 25000,
+                OutrasReceitas = 500,
+                DespesaAssistencialBruta = 100000,
+                RecuperacoesAssistenciais = 1000,
+                DespesaAdministrativa = 18000,
+                Observacao = "Dados ficticios",
+                DataCarga = #date(2026, 5, 1)
+            ]
+    ),
+    Todos = List.Combine({Conv1, Conv2}),
+    Tabela = Table.FromRecords(Todos),
+    Tipos = Table.TransformColumnTypes(
+        Tabela,
+        {
+            {"IdConvenio", type text}, {"Competencia", type date},
+            {"BeneficiariosMedios", type number}, {"ReceitaContraprestacoes", type number},
+            {"AportePatrocinador", type number}, {"OutrasReceitas", type number},
+            {"DespesaAssistencialBruta", type number}, {"RecuperacoesAssistenciais", type number},
+            {"DespesaAdministrativa", type number}, {"Observacao", type text}, {"DataCarga", type date}
+        }
+    ),
+    Chave = Table.AddColumn(
+        Tipos, "ChaveConvComp",
+        each [IdConvenio] &amp; "|" &amp; Date.ToText([Competencia], "yyyy-MM"), type text
+    )
+in
+    Chave</code></pre></div>
+<div class="callout ok"><strong>Como validar</strong>Resultados esperados dos dados ficticios: CONV-0001 ultima competencia = fev/2026, deficit 12M pequeno (status Atencao), sinistralidade acima de 88%. CONV-0002 ultima competencia = abr/2026, superavit, sinistralidade ~82,5% (abaixo da meta de 85%). Cada convenio tem 14 competencias: 1 ciclo completo + 2 meses do ciclo seguinte (em andamento).</div>
+<h2 id="fechamento" class="sec2">16. Fechamento: diagrama, listas e checklists</h2>
+<h3 id="fim-diagrama" class="sec3">16.1 - Diagrama do modelo de dados</h3>
+<div class="diagrama">
+  <div class="dbox dim">Dim_Convenio<small>IdConvenio (PK)</small></div>
+  <div class="dbox dim">Dim_Calendario<small>Data (PK)</small></div>
+  <div class="dseta">&darr; 1:muitos</div>
+  <div class="dseta">&darr; 1:muitos</div>
+  <div class="dbox fato">Fato_Mensal<small>IdConvenio &bull; Competencia (+ colunas de ciclo)</small></div>
+  <div class="dbox solo">Parametros_Gerais<small>sem relacionamento</small></div>
+  <div class="dbox solo">_Medidas<small>guarda as medidas</small></div>
+</div>
+<p>Fluxo dos filtros: as dimensoes (Convenio e Calendario) filtram a Fato_Mensal em direcao unica. Parametros_Gerais e _Medidas ficam isoladas.</p>
+<h3 id="fim-tabelas" class="sec3">16.2 - Lista completa das tabelas</h3>
+<ul><li><code>Dim_Convenio</code> (dimensao) - Power Query.</li><li><code>Fato_Mensal</code> (fato) - Power Query + colunas calculadas de ciclo.</li><li><code>Parametros_Gerais</code> (apoio, sem relacionamento) - Power Query.</li><li><code>Dim_Calendario</code> (dimensao) - tabela DAX.</li><li><code>_Medidas</code> (organizacao) - tabela DAX.</li><li><code>QA_Duplicidades</code> e <code>QA_ControleQualidade</code> (auditoria) - Power Query.</li></ul>
+<h3 id="fim-colunas" class="sec3">16.3 - Lista completa das colunas</h3>
+<p><strong>Dim_Convenio:</strong> IdConvenio, Convenio, Patrocinador, Contrato, DataInicioCiclo, MetaSinistralidade, MetaIndiceCombinado, MetaResultadoCiclo, Ativo, Observacao.</p>
+<p><strong>Fato_Mensal (origem):</strong> IdConvenio, Competencia, BeneficiariosMedios, ReceitaContraprestacoes, AportePatrocinador, OutrasReceitas, DespesaAssistencialBruta, RecuperacoesAssistenciais, DespesaAdministrativa, Observacao, DataCarga, ChaveConvComp.</p>
+<p><strong>Fato_Mensal (colunas calculadas de ciclo):</strong> InicioContratoMes, MesesDesdeInicio, NumeroCiclo, InicioCicloCompetencia, FimCicloCompetencia, ChaveCiclo, RotuloCiclo.</p>
+<p><strong>Dim_Calendario:</strong> Data, Ano, NumeroMes, NomeMes, MesAbrev, MesAno, AnoMesNum, Trimestre, Semestre, UltimoDiaMes.</p>
+<p><strong>Parametros_Gerais:</strong> LimiteAtencao, LimiteCritico, MinimoMesesJanela, MetaCobertura.</p>
+<h3 id="fim-medidas" class="sec3">16.4 - Lista completa das medidas</h3>
+<div class="lista-med">
+<h4>1. Basicas</h4><ul><li>Receita de Contraprestacoes</li><li>Aporte do Patrocinador</li><li>Outras Receitas</li><li>Despesa Assistencial Bruta</li><li>Recuperacoes Assistenciais</li><li>Despesa Administrativa</li><li>Despesa Assistencial Liquida</li><li>Receita sem Aporte</li><li>Receita Total</li><li>Despesa Total</li><li>Resultado</li><li>Deficit</li><li>Superavit</li></ul>
+<h4>2. Populacao e vidas-mes</h4><ul><li>Vidas-Mes</li><li>Beneficiarios Medios</li><li>CPEx Assistencial</li><li>Resultado por Vida-Mes</li></ul>
+<h4>3. Indicadores tecnicos</h4><ul><li>Sinistralidade</li><li>Indice Combinado</li><li>Indice de Cobertura</li><li>Deficit sobre Receita</li><li>Necessidade Bruta de Patrocinio</li><li>Insuficiencia do Aporte</li><li>Excedente do Aporte</li><li>Meta de Sinistralidade</li></ul>
+<h4>4. 12 meses</h4><ul><li>Ultima Competencia</li><li>Ultima Competencia (Texto)</li><li>Meses Disponiveis 12M</li><li>Receita de Contraprestacoes 12M</li><li>Aporte do Patrocinador 12M</li><li>Outras Receitas 12M</li><li>Despesa Assistencial Liquida 12M</li><li>Despesa Administrativa 12M</li><li>Vidas-Mes 12M</li><li>Beneficiarios Medios 12M</li><li>Receita Total 12M</li><li>Receita sem Aporte 12M</li><li>Despesa Total 12M</li><li>Resultado 12M</li><li>Deficit 12M</li><li>Superavit 12M</li><li>Sinistralidade 12M</li><li>Indice Combinado 12M</li><li>Indice de Cobertura 12M</li><li>Deficit sobre Receita 12M</li><li>CPEx Assistencial 12M</li><li>Desvio da Sinistralidade vs Meta 12M</li></ul>
+<h4>5. Analise do patrocinador</h4><ul><li>Necessidade Bruta de Patrocinio 12M</li><li>Insuficiencia do Aporte 12M</li><li>Excedente do Aporte 12M</li><li>Aporte Adicional Medio Mensal 12M</li><li>Reajuste Necessario do Aporte 12M</li></ul>
+<h4>6. Classificacao</h4><ul><li>Status do Equilibrio 12M</li><li>Cor do Status 12M</li></ul>
+<h4>7. Evolucao movel</h4><ul><li>Resultado Movel 12M</li><li>Deficit Movel 12M</li><li>Sinistralidade Movel 12M</li><li>Indice Combinado Movel 12M</li><li>Competencias na Janela Movel</li><li>Resultado 12M Anterior</li><li>Variacao Absoluta vs Ciclo Movel Anterior</li><li>Variacao Percentual vs Ciclo Movel Anterior</li></ul>
+<h4>8. Ciclo contratual</h4><ul><li>Competencias no Ciclo</li><li>Receita Total do Ciclo</li><li>Aporte do Ciclo</li><li>Despesa Assistencial do Ciclo</li><li>Despesa Administrativa do Ciclo</li><li>Despesa Total do Ciclo</li><li>Resultado do Ciclo</li><li>Sinistralidade do Ciclo</li><li>Indice Combinado do Ciclo</li><li>Necessidade de Aporte do Ciclo</li><li>Deficit Oficial do Ciclo</li><li>Superavit Oficial do Ciclo</li><li>Status do Ciclo</li></ul>
+<h4>9. Comparacao entre convenios</h4><ul><li>Receita Total 12M (Consolidado)</li><li>Despesa Total 12M (Consolidado)</li><li>Resultado 12M (Consolidado)</li><li>Deficit 12M (Consolidado)</li><li>Receita de Contraprestacoes 12M (Consolidado)</li><li>Despesa Assistencial Liquida 12M (Consolidado)</li><li>Sinistralidade 12M (Consolidado)</li><li>Indice Combinado 12M (Consolidado)</li><li>Ranking Deficit 12M</li><li>Ranking Sinistralidade 12M</li></ul>
+<h4>10. Textos e auxiliares</h4><ul><li>Texto Resumo Executivo</li><li>Texto Diagnostico do Patrocinio</li><li>Receita por Beneficiario</li><li>Resultado Acumulado</li><li>Ultima Atualizacao</li></ul>
+</div>
+<h3 id="fim-ordem" class="sec3">16.5 - Ordem recomendada de criacao das medidas</h3>
+<ol><li>Grupo 1 (basicas) - base de tudo.</li><li>Grupo 2 (populacao) e Grupo 3 (indicadores tecnicos).</li><li>Ultima Competencia e Meses Disponiveis 12M (chaves da janela).</li><li>Grupo 4 primitivas 12M &rarr; depois as compostas 12M.</li><li>Grupo 5 (patrocinador) e Grupo 6 (classificacao/cor).</li><li>Grupo 7 (evolucao movel).</li><li>Grupo 8 (ciclo) - apos criar as colunas de ciclo (etapa F).</li><li>Grupo 9 (consolidado/ranking) e Grupo 10 (textos e auxiliares).</li></ol>
+<h3 id="fim-check1" class="sec3">16.6 - Checklist final de implantacao</h3>
+<ul><li>[ ] 3 tabelas criadas no Power Query (Dim_Convenio, Fato_Mensal, Parametros_Gerais).</li><li>[ ] Transformacoes de limpeza aplicadas na Fato_Mensal.</li><li>[ ] QA_Duplicidades vazia e QA_ControleQualidade com tudo zerado.</li><li>[ ] Dim_Calendario criada, coluna renomeada para Data, marcada como tabela de datas.</li><li>[ ] MesAno ordenado por AnoMesNum.</li><li>[ ] 2 relacionamentos 1:muitos com direcao unica; Parametros_Gerais isolada.</li><li>[ ] 7 colunas de ciclo criadas na Fato_Mensal.</li><li>[ ] Todas as medidas dos 10 grupos criadas na tabela _Medidas.</li><li>[ ] 6 paginas montadas com os visuais indicados.</li><li>[ ] Formatos aplicados (moeda, %, mmm/aaaa, 0,00x) e formatacao condicional por [Cor do Status 12M].</li><li>[ ] 13 testes de validacao aprovados com os dados ficticios.</li></ul>
+<h3 id="fim-check2" class="sec3">16.7 - Checklist mensal de atualizacao</h3>
+<ul><li>[ ] Adicionar a nova competencia (uma linha por convenio) na origem da Fato_Mensal.</li><li>[ ] Atualizar/DataCarga preenchida.</li><li>[ ] Atualizar (Fechar e Aplicar) - a Dim_Calendario se estende sozinha.</li><li>[ ] Conferir a Pagina 6 (Qualidade) - tudo zerado.</li><li>[ ] Conferir se a Ultima Competencia de cada convenio avancou.</li><li>[ ] Verificar se algum ciclo fechou 12 meses (deficit/superavit oficial passou a exibir valor).</li><li>[ ] Revisar o Texto Resumo Executivo de cada convenio.</li></ul>
+<h3 id="fim-erros" class="sec3">16.8 - Principais erros de DAX e Power Query e como corrigir</h3>
+<table class="regras"><thead><tr><th>Sintoma</th><th>Causa</th><th>Correcao</th></tr></thead><tbody>
+<tr><td>Erro de divisao / Infinito</td><td>Uso de <code>/</code> com denominador zero.</td><td>Trocar por <code>DIVIDE ( num; den )</code>.</td></tr>
+<tr><td>Percentual 12M errado</td><td>Media simples de sinistralidades mensais.</td><td>Dividir acumulados: Desp. Liq. 12M / Receita Contrap. 12M.</td></tr>
+<tr><td>Todos os convenios com a mesma competencia</td><td>Uso de MAX global sem REMOVEFILTERS por linha.</td><td>Usar [Ultima Competencia] com REMOVEFILTERS(Dim_Calendario).</td></tr>
+<tr><td>Total da matriz nao bate</td><td>Medida 12M avaliada uma vez no total.</td><td>Usar as medidas (Consolidado) com SUMX(VALUES(...)).</td></tr>
+<tr><td>Deficit 0 em vez de 'insuficiente'</td><td>MAX(0; -Resultado) sobre resultado em branco vira 0.</td><td>Travar com IF([Meses Disponiveis 12M] >= 12; ...).</td></tr>
+<tr><td>Meses fora de ordem no grafico</td><td>MesAno como texto sem coluna de ordenacao.</td><td>Classificar MesAno por AnoMesNum.</td></tr>
+<tr><td>Inteligencia temporal falha</td><td>Tabela de datas nao marcada / incompleta.</td><td>Marcar Dim_Calendario como tabela de datas cobrindo anos inteiros.</td></tr>
+<tr><td>RELATED retorna vazio</td><td>Sem relacionamento ativo Dim_Convenio &rarr; Fato_Mensal.</td><td>Criar/ativar o relacionamento 1:muitos.</td></tr>
+<tr><td>Erro de tipo no Power Query</td><td>Decimal com virgula em M.</td><td>Em M usar ponto (0.88); virgula so separa itens de lista.</td></tr>
+<tr><td>Competencias nao casam com o calendario</td><td>Competencia com dia diferente de 1.</td><td>Aplicar Date.StartOfMonth na Competencia.</td></tr>
+<tr><td>FORMAT de data mostra dia errado</td><td>'de' sem aspas simples no FORMAT.</td><td>Escrever FORMAT ( data; "mmmm 'de' yyyy" ).</td></tr>
+<tr><td>Ciclo com mais/menos de 12 meses</td><td>Contagem por ano-calendario.</td><td>Usar as colunas de ciclo (MesesDesdeInicio / NumeroCiclo).</td></tr>
+</tbody></table>
+<p><em>Fim do guia. Bons estudos e boa implantacao!</em></p>
+</main>
+<script>
+function copiar(btn){
+  var pre = btn.closest('.codewrap').querySelector('code');
+  var txt = pre.innerText;
+  function ok(){ btn.textContent='Copiado!'; btn.classList.add('copiado'); setTimeout(function(){btn.textContent='Copiar';btn.classList.remove('copiado');},1500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(function(){fallback(txt,ok);});
+  } else { fallback(txt,ok); }
+}
+function fallback(txt,ok){
+  var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');ok();}catch(e){} document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
