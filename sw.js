@@ -1,4 +1,4 @@
-const CACHE = 'estudos-v1';
+const CACHE = 'estudos-v2';
 const ARQUIVOS = [
   '/meu-site/',
   '/meu-site/index.html',
@@ -6,7 +6,8 @@ const ARQUIVOS = [
   '/meu-site/simulados.html',
   '/meu-site/flashcards.html',
   '/meu-site/mapas.html',
-  '/meu-site/formulas.html'
+  '/meu-site/formulas.html',
+  '/meu-site/powerbi.html'
 ];
 
 // Instala e salva os arquivos no cache
