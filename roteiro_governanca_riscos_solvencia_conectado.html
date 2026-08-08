@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro resumido — Governança, Riscos e Solvência</title>
+<style>
+  :root {
+    --bg: #0f1724;
+    --panel: #172033;
+    --panel-2: #1c2740;
+    --line: #2b3a55;
+    --text: #eef2f8;
+    --muted: #9aa8c0;
+    --gold: #d4b06a;
+    --gold-soft: #e8c98a;
+    --focus: #3d6b4f;
+    --focus-bg: rgba(61, 107, 79, 0.18);
+    --focus-line: #6faf88;
+    --warn: #c47a3a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(1000px 500px at 10% -10%, rgba(212,176,106,.12), transparent 55%),
+      radial-gradient(800px 400px at 100% 0%, rgba(111,175,136,.10), transparent 50%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  header {
+    margin-bottom: 22px;
+  }
+  header .eyebrow {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  header h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+  }
+  header p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 28px;
+  }
+  .jump a {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .jump a.focus {
+    background: var(--focus-bg);
+    border-color: var(--focus-line);
+    color: #d9f0e2;
+  }
+
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    scroll-margin-top: 16px;
+  }
+  section.hero-focus {
+    border-color: var(--focus-line);
+    background:
+      linear-gradient(180deg, rgba(111,175,136,.10), transparent 40%),
+      var(--panel-2);
+    box-shadow: 0 0 0 1px rgba(111,175,136,.15);
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .label .tag {
+    color: var(--gold-soft);
+    font-weight: 700;
+  }
+  .label .badge {
+    background: rgba(212,176,106,.15);
+    color: var(--gold-soft);
+    border: 1px solid rgba(212,176,106,.35);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  section.hero-focus .label .badge {
+    background: rgba(111,175,136,.18);
+    color: #c6ebcf;
+    border-color: rgba(111,175,136,.45);
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: 1.28rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+  li { margin: 0 0 7px; color: #dce3f0; }
+  li strong { color: var(--gold-soft); font-weight: 700; }
+
+  .chain {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gold);
+    background: rgba(255,255,255,.03);
+    color: var(--gold-soft);
+    font-family: var(--serif);
+    font-size: 1.02rem;
+  }
+
+  .memo {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .memo .box {
+    background: rgba(0,0,0,.18);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo .box h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--focus-line);
+  }
+  .memo .box p {
+    margin: 0;
+    color: #e7edf7;
+  }
+  .memo .box .ask {
+    color: var(--gold-soft);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+  }
+
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .examples span {
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    color: #cdd7ea;
+  }
+
+  .tip {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .tip b { color: var(--warn); }
+
+  footer {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (min-width: 760px) {
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .two > section { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Bradesco Auto/RE · colinha de fala</p>
+      <h1>Governança, Riscos e Solvência</h1>
+      <p>Página única e resumida do que você vai falar. <strong style="color:var(--focus-line)">Apetite ao risco</strong> e <strong style="color:var(--focus-line)">ORSA</strong> estão em destaque — são os blocos mais fáceis de esquecer.</p>
+    </header>
+
+    <nav class="jump" aria-label="Atalhos">
+      <a href="#entrada">Entrada</a>
+      <a href="#governanca">Governança</a>
+      <a href="#riscos">Riscos</a>
+      <a href="#capital">Capital / PLA÷CMR</a>
+      <a href="#apetite" class="focus">★ Apetite</a>
+      <a href="#orsa" class="focus">★ ORSA</a>
+      <a href="#fecho">Fecho</a>
+    </nav>
+
+    <section id="entrada">
+      <div class="label"><span class="tag">1 · Entrada</span></div>
+      <h2>Abrir a sua parte</h2>
+      <ul>
+        <li>Vou falar de <strong>governança, riscos e solvência</strong> da Bradesco Auto/RE.</li>
+        <li>Em seguradora, governança não é só norma: é como a empresa <strong>identifica riscos → acompanha → define provisões → mantém capital</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="governanca">
+      <div class="label"><span class="tag">2 · Slide 16</span></div>
+      <h2>Governança prudencial — 4 frentes</h2>
+      <ul>
+        <li><strong>Conselho e Diretoria</strong> — diretrizes + quanto risco aceitar.</li>
+        <li><strong>Gestão de Riscos</strong> — acompanha exposições e impacto.</li>
+        <li><strong>Atuária e Provisões</strong> — riscos refletidos em provisões e capital.</li>
+        <li><strong>Compliance e Controles</strong> — normas, políticas e limites.</li>
+      </ul>
+      <div class="chain">risco assumido → mensuração → provisões → capital → solvência</div>
+      <p class="tip">Frase de passagem: “para entender isso na prática, olhamos os riscos que a companhia administra.”</p>
+    </section>
+
+    <section id="riscos">
+      <div class="label"><span class="tag">3 · Riscos</span></div>
+      <h2>Principais riscos + foco Auto/RE</h2>
+      <ul>
+        <li>Riscos: <strong>subscrição, mercado, crédito, operacional/cibernético, liquidez, climáticos/catastróficos</strong>.</li>
+        <li><strong>Subscrição</strong> é o centro: frequência e severidade dos sinistros.</li>
+        <li>Bradesco Auto/RE: exposição Auto + <strong>sinistralidade em alta</strong> no período.</li>
+        <li>Clima/catástrofe: sinistros grandes e muitas vezes <strong>simultâneos</strong> → afeta provisões, resultado, resseguro e capital.</li>
+      </ul>
+      <div class="chain">identificar → medir → limites → acompanhar → agir no desvio</div>
+    </section>
+
+    <section id="capital">
+      <div class="label"><span class="tag">4 · Transição / Slide 17</span></div>
+      <h2>Capital baseado em risco</h2>
+      <ul>
+        <li>Capital não é só pelo tamanho da empresa — é pelos <strong>riscos assumidos</strong>.</li>
+        <li>Metáfora: capital = <strong>colchão de segurança</strong>.</li>
+        <li>Provisões/precificação = perdas <strong>esperadas</strong>. Capital = perdas <strong>inesperadas</strong>.</li>
+        <li>Indicador: <strong>PLA ÷ CMR</strong>. PLA &gt; CMR = suficiência.</li>
+        <li>No caso: suficiência em todos os anos; superávit ≈ <strong>R$ 204,9 mi em 2025</strong>.</li>
+      </ul>
+      <div class="chain">riscos → provisões (esperado) → capital (inesperado) → solvência</div>
+      <p class="tip">Ponte para o bloco difícil: “antes de tudo: <b>quanto risco a companhia está disposta a assumir?</b> → apetite.”</p>
+    </section>
+
+    <div class="two" style="margin-bottom:14px">
+      <section id="apetite" class="hero-focus">
+        <div class="label">
+          <span class="tag">5 · Memorizar</span>
+          <span class="badge">FOCO ★</span>
+        </div>
+        <h2>Apetite ao risco</h2>
+        <div class="memo">
+          <div class="box">
+            <h3>O que é (1 frase)</h3>
+            <p class="ask">Os limites do que a companhia está disposta a assumir.</p>
+          </div>
+          <div class="box">
+            <h3>Por que importa</h3>
+            <p>Não basta saber o capital de hoje. Precisa definir <strong>até onde</strong> pode se expor.</p>
+          </div>
+        </div>
+        <p class="tip" style="margin-top:12px;color:#cdd7ea">Exemplos de limites / alertas:</p>
+        <div class="examples">
+          <span>sinistralidade por produto</span>
+          <span>concentração geográfica</span>
+          <span>exposição por evento</span>
+          <span>retenção líquida</span>
+          <span>qualidade de crédito</span>
+          <span>margem interna de capital</span>
+        </div>
+        <ul style="margin-top:12px">
+          <li>Se aproxima/ultrapassa o limite → reduzir exposição, rever condições, reforçar controles.</li>
+          <li>Apetite liga <strong>estratégia ↔ decisão</strong>: onde crescer, quanto risco aceitar, quanto capital preservar.</li>
+          <li>Problema: não dá para olhar só o cenário atual…</li>
+        </ul>
+        <div class="chain">estratégia → limites de risco → capital a preservar</div>
+        <p class="tip">Ponte: “e se o futuro mudar? É aí que entra o <b>ORSA</b>.”</p>
+      </section>
+
+      <section id="orsa" class="hero-focus">
+        <div class="label">
+          <span class="tag">6 · Memorizar</span>
+          <span class="badge">FOCO ★</span>
+        </div>
+        <h2>ORSA — visão prospectiva</h2>
+        <div class="memo">
+          <div class="box">
+            <h3>Pergunta de hoje</h3>
+            <p class="ask">“Tem capital suficiente <em>hoje</em>?”</p>
+          </div>
+          <div class="box">
+            <h3>Pergunta do ORSA</h3>
+            <p class="ask">“Continuará tendo capital se o cenário <em>mudar</em>?”</p>
+          </div>
+        </div>
+        <p class="tip" style="margin-top:12px;color:#cdd7ea">Cenários / estresses para citar:</p>
+        <div class="examples">
+          <span>carteira cresce rápido</span>
+          <span>custo de sinistros sobe</span>
+          <span>evento climático</span>
+          <span>mercado financeiro piora</span>
+        </div>
+        <ul style="margin-top:12px">
+          <li><strong>Não é prever</strong> o que vai acontecer.</li>
+          <li>É <strong>testar resistência</strong> e ver se precisa agir antes.</li>
+          <li>Antecipar problema &gt; reagir depois.</li>
+        </ul>
+        <div class="chain">estratégia → riscos → projeção de capital → cenários adversos → decisão</div>
+      </section>
+    </div>
+
+    <section id="fecho">
+      <div class="label"><span class="tag">7 · Fechar</span></div>
+      <h2>Frase de fechamento</h2>
+      <ul>
+        <li>Integração entre <strong>estratégia, risco e capital</strong>.</li>
+        <li>Permite crescer de forma mais sustentável e cumprir obrigações mesmo em cenários adversos.</li>
+      </ul>
+      <div class="chain">apetite define o limite · ORSA testa se o limite aguenta o futuro · solvência mostra a capacidade financeira</div>
+    </section>
+
+    <footer>
+      Colinha de apresentação · foco em Apetite e ORSA · uma página só
+    </footer>
+  </div>
+</body>
+</html>
